@@ -6,6 +6,7 @@
 ## [Unreleased]
 
 ### Added
+- `/187gsap`'s Effect Registry rebuilt to cover all 207 catalogued patterns as real, distinct previews (up from a 26-technique collapse) — a data-driven engine system (30 parameterized preview engines + 43 direct reuses of already-built lab demos) instead of hand-authoring 207 components, with owner-skill tabs, search, and incremental pagination so only ~24 cards mount at a time.
 - Agentic-web frontend first-class skill `187AGENT-UI` — streaming-token DOM rendering, HITL input mechanics, pub/sub agent event bus, and agent-flavored data-viz mapping, with a 6-demo interactive lab at `/187agent-ui`. Routes GSAP/motion, WebGL rendering, and resilience concerns to their owning skills.
 - Growth-first first-class skill `187CREATE` with canonical skill file, docs, showcase route, and model adapters.
 - Motion-lab first-class skills: `187GSAP`, `187TYPE`, `187MODEL`, `187SCROLL`, `187AUDIO`, `187VIZ`, `187MOTION`, `187HERO`.
