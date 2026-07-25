@@ -46,7 +46,7 @@ export const DOCK_NAV: { id: DockModuleId; label: string; blurb: string }[] = [
   { id: "irc", label: "IRC", blurb: "Inter-agent Relay Channel" },
   { id: "agents", label: "Agents", blurb: "Prefab roster & live rail" },
   { id: "compile", label: "Compile", blurb: "Manifest · TENSION · journal" },
-  { id: "academy", label: "Academy", blurb: "Train human & agent (soon)" },
+  { id: "academy", label: "Academy", blurb: "Train human & agent packs" },
   { id: "review", label: "Review", blurb: "HITL talents & failures (soon)" },
   { id: "personas", label: "Personas", blurb: "Prefab + on-the-fly (soon)" },
   { id: "xavier", label: "Xavier", blurb: "Council · brood · audit" },

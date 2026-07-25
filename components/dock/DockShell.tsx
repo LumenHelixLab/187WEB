@@ -1,9 +1,11 @@
 "use client";
 
 import { useCallback, useMemo, useState } from "react";
+import type { DomainPack, AcademyRunEvent } from "@/lib/academy/types";
 import { DOCK_NAV, type DockModuleId } from "@/lib/dock/types";
 import { useDockRelay } from "@/lib/dock/useDockRelay";
 import type { ManifestPrompt } from "@/lib/187ai-eye/types";
+import { AcademyModule } from "./AcademyModule";
 import { AgentsModule } from "./AgentsModule";
 import { CompileModule } from "./CompileModule";
 import { DockChrome } from "./DockChrome";
@@ -15,13 +17,19 @@ type DockShellProps = {
   manifestIndex: ManifestPrompt[];
   initialRelay?: string;
   initialModule?: DockModuleId;
+  academyPacks?: DomainPack[];
 };
 
 function isModuleId(v: string | undefined): v is DockModuleId {
   return Boolean(v && DOCK_NAV.some((n) => n.id === v));
 }
 
-export function DockShell({ manifestIndex, initialRelay, initialModule }: DockShellProps) {
+export function DockShell({
+  manifestIndex,
+  initialRelay,
+  initialModule,
+  academyPacks = [],
+}: DockShellProps) {
   const { connected, relayBase, compile, lines, sendIrc } = useDockRelay(initialRelay);
   const [module, setModule] = useState<DockModuleId>(
     isModuleId(initialModule) ? initialModule : "irc",
@@ -40,6 +48,26 @@ export function DockShell({ manifestIndex, initialRelay, initialModule }: DockSh
       window.history.replaceState({}, "", url.toString());
     }
   }, []);
+
+  const onAcademyEvent = useCallback(
+    (event: AcademyRunEvent, message: string) => {
+      void sendIrc({
+        channel: "#academy",
+        nick: "academy",
+        text: message,
+        kind: "academy",
+      });
+      if (event.outcome === "failure") {
+        void sendIrc({
+          channel: "#failures",
+          nick: "academy",
+          text: message,
+          kind: "error",
+        });
+      }
+    },
+    [sendIrc],
+  );
 
   return (
     <div className="flex min-h-screen flex-col bg-[#080808] text-[#cccccc]">
@@ -77,10 +105,10 @@ export function DockShell({ manifestIndex, initialRelay, initialModule }: DockSh
           {module === "compile" && <CompileModule compile={compile} />}
 
           {module === "academy" && (
-            <PlaceholderModule
-              title="Academy"
-              body="Multi-domain train-human / train-agent packs land next (agentic-web pilot). Content will live under content/academy/ and emit #academy IRC events."
-              links={[{ href: "/187learn", label: "187LEARN" }, { href: "/187test", label: "187TEST" }]}
+            <AcademyModule
+              packs={academyPacks}
+              connected={connected}
+              onAcademyEvent={onAcademyEvent}
             />
           )}
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { DockShell } from "@/components/dock/DockShell";
+import { loadAllDomainPacks } from "@/lib/academy/load-catalog";
 import { ManifestPromptSchema } from "@/lib/187ai-eye/types";
 import { DockModuleIdSchema, type DockModuleId } from "@/lib/dock/types";
 
@@ -30,6 +31,7 @@ type PageProps = {
 
 export default async function DockPage({ searchParams }: PageProps) {
   const manifestIndex = loadManifestIndex();
+  const academyPacks = loadAllDomainPacks();
   const relay = process.env.NEXT_PUBLIC_E187WEB_RELAY_URL ?? "http://localhost:18780";
   const sp = searchParams instanceof Promise ? await searchParams : searchParams;
   const parsed = DockModuleIdSchema.safeParse(sp?.module);
@@ -40,6 +42,7 @@ export default async function DockPage({ searchParams }: PageProps) {
       manifestIndex={manifestIndex}
       initialRelay={relay}
       initialModule={initialModule}
+      academyPacks={academyPacks}
     />
   );
 }

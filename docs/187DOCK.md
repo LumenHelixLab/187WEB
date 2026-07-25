@@ -42,9 +42,17 @@ State: `~/.187web/last-compile.json`, `~/.187web/irc/history.json`.
 | `/dock` | Primary shell (`?module=irc\|agents\|compile\|…`) |
 | `/187ai-eye` | Compact Eye preset; links into Dock |
 
+## Academy (Phase 3 pilot)
+
+- Content: `content/academy/` (catalog + domain packs)
+- UI: Dock → **Academy** module (`?module=academy`)
+- Pilot: **agentic-web** · Foundations course (3 lessons + quiz)
+- Shell domains: design, development, security, deployment, marketing (map only)
+- Completing a lesson/quiz posts IRC lines to `#academy` (failures also to `#failures`)
+
 ## Out of scope (later phases)
 
-Academy packs, KNOT ledger, persona forge, Xavier embed, vault browser — see plan / CHANGELOG Unreleased.
+KNOT ledger, persona forge, Xavier embed, vault browser, domain depth — see plan / CHANGELOG Unreleased.
 
 ## Related
 
