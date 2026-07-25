@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { brandAssets } from "@/lib/brand-assets";
 import { skillShowcases } from "@/lib/skill-showcase-data";
+import { useCalmMode } from "@/lib/motion/calm-mode";
 import { Reveal } from "@/components/Reveal";
 import { KineticHeadline } from "@/components/type/KineticHeadline";
 import { ProductShell } from "./ProductShell";
@@ -162,6 +163,39 @@ function StatsStrip() {
   );
 }
 
+/** Active suite-wide skill marquee — equal weight, plays by default, pauses on hover / calm / reduced-motion. */
+function MarqueeStrip() {
+  const { motionSuppressed } = useCalmMode();
+  // Equal-weight roster from data (not a hard-coded Access-heavy subset).
+  const items = skillShowcases.map((s) => s.name);
+  const loop = [...items, ...items];
+
+  return (
+    <section
+      aria-label="187WEB suite skills"
+      className="relative overflow-hidden border-y border-white/10 bg-[#050608] py-4"
+    >
+      {/* Decorative scroll; full skill list lives in Constellation / /skills. */}
+      <div className="sc-mask-x" aria-hidden="true">
+        <div
+          className="sc-marquee flex w-max items-center gap-8 whitespace-nowrap hover:[animation-play-state:paused]"
+          style={motionSuppressed ? { animationPlayState: "paused" } : undefined}
+        >
+          {loop.map((item, i) => (
+            <span
+              key={`${item}-${i}`}
+              className="flex items-center gap-8 text-sm font-semibold uppercase tracking-wider text-white/40"
+            >
+              {item}
+              <span className="h-1.5 w-1.5 rounded-full bg-[#39FF14]/60" />
+            </span>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function InstallSection() {
   const [tab, setTab] = useState<keyof typeof installSnippets>("macos");
   return (
@@ -221,6 +255,7 @@ export function LaunchPage() {
     <ProductShell>
       <Hero />
       <StatsStrip />
+      <MarqueeStrip />
       <Constellation />
       <SkillCardsGrid compact />
       <AgentDepartments />
