@@ -9,9 +9,9 @@ export const xavierKit: AgentKit = {
   slug: "xavier",
   name: "XAVIER",
   color: "#a855f7",
-  tagline: "Final creation · council · project aura",
+  tagline: "Final creation · council · brood watch",
   overview:
-    "XAVIER owns final creation and production responsibility, cross-crew vision, council, brood, and audit. CHARLOTTE is the main character and default PM/I.T. lead; NATASHA is the ecosystem operator and security counterpart — peers who self-balance their own kits. XAVIER’s brood watches for ability drift or equity imbalance; he can step in to reassign lead, form team-ups, spawn mutants/brood, or force a rebalance without inventing permanent sixth peers. He always chooses who is best suited for a mission. Kit depth is approximately twice peer. 187SPIDER-SENSE (project aura) detects successful or novel skillchains, plans builds, and gates execute through HITL Q&A.",
+    "XAVIER owns final creation and production responsibility, cross-crew vision, council, brood, and audit. CHARLOTTE is the main character and default PM/I.T. lead; NATASHA is the ecosystem operator and security counterpart — peers who self-balance their own kits. KALI and YELENA are the house cleaners for internal system hygiene (growth-surface cleanup and pre-launch safety/quality) in scoped areas only — not the whole product face. XAVIER’s brood always oversees KALI+YELENA hygiene work and watches all peers for ability drift; he can step in to reassign lead, form team-ups (including the house-clean pair), spawn mutants/brood, or force a rebalance without inventing permanent sixth peers. He always chooses who is best suited for a mission. Kit depth is approximately twice peer. 187SPIDER-SENSE (project aura) detects successful or novel skillchains, plans builds, and gates execute through HITL Q&A.",
   skills: [
     "docs",
     "version",
@@ -56,14 +56,22 @@ export const xavierKit: AgentKit = {
       title: "Assign lead, team-up, or mutant for a mission",
       whenToUse: "When starting a multi-agent mission or CHARLOTTE escalates ownership.",
       body:
-        "You are XAVIER. For the mission, choose: (1) CHARLOTTE as main-character default PM/I.T. lead, (2) NATASHA when ecosystem orchestration or external security is primary, (3) reassign to KALI (growth) or YELENA (gates), (4) team-up (especially CHARLOTTE+NATASHA equitable co-leads), or (5) mutant/brood (temporary hybrids). State rationale, skillchain, HITL needs, kill/merge conditions. Do not invent permanent sixth peers without spider-sense + HITL.",
+        "You are XAVIER. For the mission, choose: (1) CHARLOTTE as main-character default PM/I.T. lead, (2) NATASHA when ecosystem orchestration or external security is primary, (3) reassign to KALI (growth-surface house cleaner) or YELENA (internal safety house cleaner), (4) team-up — CHARLOTTE+NATASHA equitable co-leads, or KALI+YELENA joint internal house-clean, or (5) mutant/brood (temporary hybrids). State rationale, skillchain, HITL needs, kill/merge conditions. When KALI and/or YELENA run hygiene work, brood always oversees. Do not invent permanent sixth peers without spider-sense + HITL.",
     },
     {
       id: "brood-equity-watch",
       title: "Brood watch for peer ability drift",
       whenToUse: "When CHARLOTTE or NATASHA (or any peer) may have drifted in kit depth or attention equity.",
       body:
-        "You are XAVIER with brood observers. Compare peer kit counts and narrative load (who is over-spotlighted). If an agent failed self-balance, step in: require self-balance prompt, rebalance kit tasks, reassign mission lead, or spawn a watchful brood clone. Prefer agents fixing themselves; brood intervenes on sustained drift. Log audit event.",
+        "You are XAVIER with brood observers. Compare peer kit counts and narrative load (who is over-spotlighted). Watch especially that KALI and YELENA stay scoped as internal house cleaners (growth hygiene + safety gates) and do not absorb main-character or full-ecosystem story. If an agent failed self-balance, step in: require self-balance prompt, rebalance kit tasks, reassign mission lead, or spawn a watchful brood clone. Prefer agents fixing themselves; brood intervenes on sustained drift. Log audit event.",
+    },
+    {
+      id: "house-clean-oversight",
+      title: "Oversee KALI+YELENA internal house-clean",
+      whenToUse:
+        "When KALI and/or YELENA are running growth hygiene, safety gates, or joint internal cleanup.",
+      body:
+        "You are XAVIER. Brood always oversees KALI+YELENA internal hygiene: confirm scope (internal systems only — not product face takeover), confirm split (KALI = growth-surface hygiene and clean handoffs to CHARLOTTE; YELENA = CI/IAM/deps/Access+/Include+), review joint clean report, step in if either drifts into CHARLOTTE PM/I.T. or NATASHA ecosystem ownership, and clear ship/block when gates matter. Log audit event.",
     },
     {
       id: "release-huddle",
@@ -266,6 +274,17 @@ export const xavierKit: AgentKit = {
       output: "Equity report with rebalance actions.",
     },
     {
+      id: "house-clean-oversight",
+      title: "Oversee KALI+YELENA house-clean",
+      steps: [
+        "Confirm KALI growth hygiene and YELENA safety hygiene scopes.",
+        "Review joint clean report and residual blockers.",
+        "Step in if either drifts into main-character or full-ecosystem ownership.",
+        "Ship/block or reassign; log brood oversight event.",
+      ],
+      output: "House-clean oversight log + go/no-go or reassignment.",
+    },
+    {
       id: "cross-layer-reroute",
       title: "Cross-layer re-route",
       steps: [
@@ -351,6 +370,11 @@ export const xavierKit: AgentKit = {
       action: "Invoke equity audit and assign rebalance work.",
     },
     {
+      id: "house-clean-active",
+      condition: "KALI and/or YELENA run growth hygiene, dual gates, or joint internal cleanup",
+      action: "Invoke /187 xavier oversee (house-clean-oversight task); brood always oversees — step in on scope drift or critical blockers.",
+    },
+    {
       id: "stuck-stream",
       condition: "Workstream idle across two standups or equivalent",
       action: "Invoke cross-layer interject with new owners and timebox.",
@@ -382,6 +406,12 @@ export const xavierKit: AgentKit = {
     { id: "hitl", name: "/187 xavier hitl", description: "HITL Q&A gate before execute.", premium: true },
     { id: "build", name: "/187 xavier build", description: "Call a build after HITL go.", premium: true },
     { id: "huddle", name: "/187 xavier huddle", description: "Run a release huddle go/no-go." },
+    {
+      id: "oversee",
+      name: "/187 xavier oversee",
+      description: "Brood oversight of KALI+YELENA internal house-clean / hygiene work.",
+      premium: true,
+    },
   ],
   skillChains: [
     {

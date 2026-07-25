@@ -186,12 +186,13 @@ Operator explainer: `/brain` — local skills, NATASHA modules, Obsidian vault, 
 |---|---|---|
 | **CHARLOTTE** | **Main character** — default project manager + I.T. / engineering director (187DEV) | Peer depth; **self-balances** kit |
 | **NATASHA** | **Ecosystem** — multi-agent stack personification + external security | Peer depth with CHARLOTTE; **self-balances** kit |
-| **KALI** | Growth / create | Peer |
-| **YELENA** | Pre-launch safety gates | Peer |
-| **XAVIER** | Final ship, council, assignment, **brood watch** | ~2× peer; steps in on drift |
+| **KALI** | **House cleaner** (with YELENA) — growth-surface / internal marketing hygiene (campaigns, SEO/revenue, free-stack, clean handoffs to CHARLOTTE); scoped, not full product face | Peer; **self-balances** |
+| **YELENA** | **House cleaner** (with KALI) — pre-launch internal safety/quality (CI, deps, IAM, Access+/Include+ dual gates); scoped internal systems | Peer; **self-balances** |
+| **XAVIER** | Final ship, council, assignment, **brood watch** (always oversees KALI+YELENA hygiene) | ~2× peer; steps in on drift |
 
 - Peers keep their **own** ability balance (skills/prompts/tasks/chains). They do not steal each other’s department identity.
-- **XAVIER brood** watches for attention or ability **drift**; he can reassign lead, form team-ups, spawn temporary mutants, or force rebalance. Runtime dispatch of real subagents is not fully wired yet — UI is the control-plane contract.
+- **KALI + YELENA** together clean **internal systems** only in some ecosystem areas — not main character (CHARLOTTE) and not full ecosystem operator (NATASHA). Department grid order stays Charlotte → Natasha → Kali → Yelena → Xavier (house-clean pair sits mid-grid).
+- **XAVIER brood** watches for attention or ability **drift** and **always oversees** KALI+YELENA internal hygiene work; he can reassign lead, form team-ups, spawn temporary mutants, or force rebalance. Runtime dispatch of real subagents is not fully wired yet — UI is the control-plane contract.
 
 ### Implementation
 

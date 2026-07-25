@@ -19,6 +19,7 @@
 - Docs and canonical skill files for all motion-lab skills.
 
 ### Changed
+- **Agent narrative:** **KALI + YELENA** framed as **house cleaners** for scoped internal systems hygiene (KALI: growth-surface/campaign/SEO/revenue/free-stack cleanup and clean handoffs to CHARLOTTE; YELENA: pre-launch CI/IAM/deps/Access+/Include+ safety gates). Together they do not own main character or full ecosystem; **XAVIER brood always oversees** their hygiene work. Kits (`kali-kit`, `yelena-kit`, `xavier-kit`) + `AGENTS.md` character model updated.
 - Removed `187QUANTUM` as a first-class skill; quantum topics now route through `187RESEARCH` (algorithms, circuits, resource estimates) and `187NATASHA` (claim audits, non-claim reviews).
 - Updated release-surface rosters and routing docs to reflect the final first-class skill set.
 

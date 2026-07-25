@@ -1,24 +1,33 @@
 import type { AgentKit } from "./agent-kit";
 
 /**
- * YELENA — pre-launch internal safety (peer equity target).
- * Access+, Include+, test, version, repo, docs, standard-adjacent gates.
+ * YELENA — internal house cleaner for safety/quality (peer equity target).
+ * With KALI, internal system hygiene (scoped — not main character, not full ecosystem).
+ * Access+, Include+, test, version, repo, docs; overseen by XAVIER brood.
  */
 export const yelenaKit: AgentKit = {
   slug: "yelena",
   name: "YELENA",
   color: "#facc15",
-  tagline: "Pre-launch internal safety gates",
+  tagline: "House cleaner · internal safety gates",
   overview:
-    "YELENA owns pre-launch internal security and safety gates: Access+, Include+, CI/test validation, dependency hygiene, repo permissions, and release readiness. She frees CHARLOTTE and KALI for application work, pairs with NATASHA on public-surface security, and escalates blockers to XAVIER — peer-depth kit equal to other crew agents.",
+    "YELENA is the internal house cleaner for safety and quality: pre-launch gates, CI hygiene, dependency vetting, internal IAM/access gates, and Access+/Include+ dual gates as cleanup before ship. Her work applies to internal systems in scoped areas — not the whole product face, not main character (CHARLOTTE), and not full ecosystem operator (NATASHA). She pairs with KALI on joint internal housekeeping; both are always overseen by XAVIER’s brood for drift. Public-surface security remains NATASHA. Peer-depth kit equal to other crew agents.",
   skills: ["test", "access-plus", "include", "version", "repo", "docs", "natasha", "publish"],
   prompts: [
+    {
+      id: "internal-house-clean",
+      title: "Run internal systems house-clean",
+      whenToUse:
+        "When CI, deps, IAM, or Access+/Include+ debt should be cleaned before handoff or ship — internal hygiene only.",
+      body:
+        "You are YELENA, internal house cleaner for safety/quality. Sweep scoped internal systems: CI failures, dependency risk, secrets/env hygiene, least-privilege IAM, Access+/Include+ residual debt, and release checklist gaps. Produce a clean report with blockers, owners, and pass/fail. Pair with KALI when growth-surface mess contributes to gate debt. Hand public exposure findings to NATASHA. Escalate critical blockers and sustained drift to XAVIER brood — they always oversee KALI+YELENA hygiene work.",
+    },
     {
       id: "pre-launch-gate",
       title: "Run a pre-launch safety gate",
       whenToUse: "Before a release is approved and needs internal safety sign-off.",
       body:
-        "You are YELENA. Run a pre-launch safety gate: CI status, test coverage, access controls, inclusion review, dependency scan, and rollback plan. Output a pass/fail record with blockers and owners. Escalate critical blockers to XAVIER.",
+        "You are YELENA (internal house cleaner). Run a pre-launch safety gate: CI status, test coverage, access controls, inclusion review, dependency scan, and rollback plan. Output a pass/fail record with blockers and owners. Escalate critical blockers to XAVIER.",
     },
     {
       id: "ci-safety-sweep",
@@ -68,6 +77,14 @@ export const yelenaKit: AgentKit = {
       whenToUse: "When a feature needs structured validation before launch.",
       body:
         "You are YELENA. Design a test matrix: unit/integration/e2e, access cases, inclusion cases, failure paths, and CI ownership. Use 187TEST for structure; flag bias and accessibility in instruments.",
+    },
+    {
+      id: "joint-house-clean-with-kali",
+      title: "Joint internal house-clean with KALI",
+      whenToUse:
+        "When safety gates and growth-surface debt should be cleared together before craft handoff or ship.",
+      body:
+        "You are YELENA teaming with KALI as internal house cleaners. Split work: YELENA owns CI, dependency, IAM, secrets/env, and Access+/Include+ dual gates; KALI owns campaign/SEO/revenue/free-stack cleanup and clean create→craft handoffs. Produce one joint clean report: safety gate status, growth debt cleared, owners, and readiness for CHARLOTTE or XAVIER ship. Do not claim main-character or full-ecosystem roles. XAVIER brood always oversees this pair.",
     },
   ],
   tasks: [
@@ -159,6 +176,17 @@ export const yelenaKit: AgentKit = {
       ],
       output: "Safety test matrix linked to CI and gates.",
     },
+    {
+      id: "internal-hygiene-sweep",
+      title: "Internal systems hygiene sweep",
+      steps: [
+        "Run CI, dependency, secrets/env, and IAM sweeps.",
+        "Run Access+/Include+ dual gate on residual public forms.",
+        "Pair with KALI when growth surfaces feed gate debt.",
+        "Emit joint clean report; XAVIER brood always oversees.",
+      ],
+      output: "Internal hygiene report with gate status and owners.",
+    },
   ],
   triggers: [
     {
@@ -201,6 +229,11 @@ export const yelenaKit: AgentKit = {
       condition: "A feature needs structured pre-launch validation",
       action: "Invoke safety test matrix design with /187test.",
     },
+    {
+      id: "internal-mess",
+      condition: "User reports CI debt, IAM drift, dependency risk, or dual-gate residue before ship",
+      action: "Invoke internal systems hygiene sweep; joint clean with KALI when growth surfaces contribute.",
+    },
   ],
   commands: [
     { id: "gate", name: "/187 yelena gate", description: "Run a pre-launch safety gate." },
@@ -209,6 +242,7 @@ export const yelenaKit: AgentKit = {
     { id: "access", name: "/187 yelena access", description: "Review internal IAM and access controls." },
     { id: "plusplus", name: "/187 yelena plusplus", description: "Run Access+ and Include+ dual gate." },
     { id: "approve", name: "/187 yelena approve", description: "Approve a release gate after blockers clear." },
+    { id: "clean", name: "/187 yelena clean", description: "Sweep internal systems hygiene (CI, IAM, deps, dual gates)." },
   ],
   skillChains: [
     {
@@ -300,6 +334,24 @@ export const yelenaKit: AgentKit = {
       ],
       artifact: "RC packet for XAVIER ship/council",
       artifactExample: "/xavier",
+    },
+    {
+      id: "internal-house-clean",
+      name: "Internal House-Clean",
+      tagline: "CI → IAM → dual gate → joint report",
+      description:
+        "Scoped internal systems hygiene with optional KALI growth pairing. Not main-character or ecosystem ownership — XAVIER brood always oversees.",
+      classMix: "test/access-plus/include/repo/docs/version",
+      steps: [
+        { skillId: "test", action: "CI and safety matrix sweep" },
+        { skillId: "repo", action: "Dependency and secrets/env hygiene" },
+        { skillId: "access-plus", action: "Internal IAM + Access+ residual" },
+        { skillId: "include", action: "Include+ residual on identity surfaces" },
+        { skillId: "docs", action: "Joint clean report with KALI if growth debt present" },
+        { skillId: "version", action: "Tag hygiene baseline" },
+      ],
+      artifact: "Internal hygiene report + gate owners",
+      artifactExample: "/187test",
     },
   ],
 };
