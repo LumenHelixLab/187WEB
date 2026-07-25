@@ -180,12 +180,27 @@ Operator explainer: `/brain` — local skills, NATASHA modules, Obsidian vault, 
 
 ## Multi-agent surface (Xavier Phase 2+)
 
-- **AgentKit parity:** `lib/agents/*-kit.ts` (charlotte, kali, natasha, yelena, xavier) + shared `agent-kit.ts` types. Pages under `/xavier`, `/natasha`, etc. render via `components/launch/AgentPage.tsx`.
+### Character model (product narrative)
+
+| Agent | Role | Equity |
+|---|---|---|
+| **CHARLOTTE** | **Main character** — default project manager + I.T. / engineering director (187DEV) | Peer depth; **self-balances** kit |
+| **NATASHA** | **Ecosystem** — multi-agent stack personification + external security | Peer depth with CHARLOTTE; **self-balances** kit |
+| **KALI** | Growth / create | Peer |
+| **YELENA** | Pre-launch safety gates | Peer |
+| **XAVIER** | Final ship, council, assignment, **brood watch** | ~2× peer; steps in on drift |
+
+- Peers keep their **own** ability balance (skills/prompts/tasks/chains). They do not steal each other’s department identity.
+- **XAVIER brood** watches for attention or ability **drift**; he can reassign lead, form team-ups, spawn temporary mutants, or force rebalance. Runtime dispatch of real subagents is not fully wired yet — UI is the control-plane contract.
+
+### Implementation
+
+- **AgentKit parity:** `lib/agents/*-kit.ts` (charlotte, natasha, kali, yelena, xavier) + shared `agent-kit.ts` types. Pages under `/charlotte`, `/natasha`, `/xavier`, etc. render via `components/launch/AgentPage.tsx`.
 - **Xavier control plane** (premium UI, in-session only): `XavierControlPlane` wires `XavierCouncil` → `XavierBrood` → `XavierAuditLedger`. Shared audit events live in `lib/agents/xavier-audit.ts` (brood cap default **5**, kill-all confirm, Markdown export).
 - **WebHive shell:** `ProductShell` mounts SVG/R3F background + optional `WebHiveNetworkOverlay` / `WebHiveTelemetryOverlay` (both no-op under `prefers-reduced-motion`).
-- **Design source:** `docs/superpowers/specs/2026-07-21-xavier-agent-remix-design.md`. Branch work: `feat/xavier-phase2`.
+- **Design source:** `docs/superpowers/specs/2026-07-21-xavier-agent-remix-design.md`.
 
-Golden path for operators: open `/xavier` → call council → spawn brood clones → export audit MD. Runtime dispatch of real subagents is not wired yet; UI is the control-plane contract.
+Golden path: open `/charlotte` (main character / PM) or `/natasha` (ecosystem) for crew identity; open `/xavier` → council → brood → export audit MD when assignment or drift intervention is needed.
 
 ## Current state
 

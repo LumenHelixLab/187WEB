@@ -6,7 +6,8 @@
 ## [Unreleased]
 
 ### Added
-- **187DEV** first-class engineering / I.T. skill (`/187dev`) directed by **CHARLOTTE** (repositioned as Engineering · platform · application I.T.), with skillchains (feature slice, bugfix, IJWOOTB installer/platform, hardening) and CRAFT/REPO/TEST boundary docs.
+- **187DEV** first-class engineering / I.T. skill (`/187dev`) directed by **CHARLOTTE** (main character: project manager + I.T. director), with skillchains (feature slice, bugfix, IJWOOTB installer/platform, hardening) and CRAFT/REPO/TEST boundary docs.
+- **Agent narrative:** CHARLOTTE = main character / PM / I.T.; **NATASHA** = ecosystem operator + security (peer equity, self-balance); **XAVIER brood** watches ability drift and can reassign, team-up, or spawn mutants.
 - **Launch rebalance:** homepage suite-first thesis (not Access-only), equal **constellation** clusters (Craft vs Engineering split), kinetic chip CTAs, compressed scroll; **`/skills`** full roster with primary nav “Skills” (Access+/++ demoted to More); skill count badge → roster.
 - **187DOCK** local operator shell at `/dock` — nav modules (IRC, Agents, Compile, Academy/Review/Personas placeholders, deep-links to Xavier/Brain/KNOT/Labs), context side rail, and fail-soft offline banner. Inter-agent Relay Channel (IRC) with multi-room chat over the extended local relay (`npm run dock:relay`): SSE stream, `POST /irc/message`, history under `~/.187web/irc/`, compile events mirrored to `#system`.
 - **187WEB Academy pilot** in Dock (`?module=academy`): `content/academy` catalog, agentic-web Foundations course (3 lessons + low-stakes quiz), shell maps for design/development/security/deployment/marketing; lesson/quiz outcomes emit IRC `#academy` (and `#failures` on quiz fail).
