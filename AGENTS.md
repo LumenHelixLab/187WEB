@@ -213,9 +213,11 @@ Golden path: open `/charlotte` (main character / PM) or `/natasha` (ecosystem) f
 - `/187repo` is the slash-command reference for the 187SKILLS suite.
 - `/dock` serves **187DOCK** — local operator shell (IRC Inter-agent Relay Channel, agents, compile stream, Academy pilot). Golden path: `npm run dock:relay` then open `/dock`. Docs: `docs/187DOCK.md`.
 - `/187ai-eye` serves **187aiEYE** — compact Local Brain command UI (multi-agent rail + module toggles); prefer `/dock` for full operator modules.
-- `/xavier` serves **XAVIER** — final ship + council/brood/audit multi-agent control plane.
-- `/charlotte` serves **CHARLOTTE** — default **project manager** + I.T. / Engineering director (187DEV + REPO/CRAFT). XAVIER may reassign lead, team-up peers, or spawn mutants/brood.
+- `/charlotte` serves **CHARLOTTE** — **main character**, default project manager + I.T. director (187DEV). Self-balances peer equity with NATASHA.
+- `/natasha` serves **NATASHA** — **ecosystem** operator (multi-agent stack) + external security. Peer equity; self-balances.
 - `/187dev` is the first-class software engineering skill (architecture, review, CI, resilience).
+- `/xavier` serves **XAVIER** — final ship, council, brood **drift watch**, assignment / team-up / mutants.
+
 - `/knotstore` is the Vault-style KNOTstore preview page.
 - `lib/knotstore/` is the pluggable agentic data layer (SQLite, KNOT point, hybrid backends).
 - `/187free`, `/187research`, `/187seo`, `/187revenue`, `/187docs`, `/187learn`, `/187test`, `/187access`, `/187version`, `/187publish` are skill showcase pages.
