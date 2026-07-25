@@ -15,7 +15,8 @@ import { useReducedMotion } from "@/lib/motion/useReducedMotion";
  * large color wireframe spider, ghost name behind, tagline + body, 187* pills, Open CTA.
  */
 
-const AGENTS: AgentKit[] = [natashaKit, yelenaKit, charlotteKit, kaliKit, xavierKit];
+/** Main character first, ecosystem peer second, then growth/gates, XAVIER last. */
+const AGENTS: AgentKit[] = [charlotteKit, natashaKit, kaliKit, yelenaKit, xavierKit];
 
 const skillById = new Map([...FIRST_CLASS_SKILLS, ...SUBSKILLS].map((s) => [s.id, s]));
 

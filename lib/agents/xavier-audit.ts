@@ -1,4 +1,8 @@
-/** In-memory audit event types for XAVIER council / brood controls (Phase 4 UI). */
+/**
+ * In-memory audit event types for XAVIER council / brood controls (Phase 4 UI).
+ * Brood design: small, low-token-bandwidth, single-purpose monitors over all ops —
+ * not fat multi-role clones. Cap keeps the mesh cheap.
+ */
 
 export type XavierAuditKind =
   | "council"
@@ -17,7 +21,16 @@ export type XavierAuditEvent = {
   detail?: string;
 };
 
+/** Max concurrent active brood monitors (running + paused). */
 export const BROOD_CONCURRENCY_CAP = 5;
+
+/** Product rule: each brood clone has exactly one job; keep context packets tiny. */
+export const BROOD_DESIGN = {
+  singlePurpose: true,
+  lowTokenBandwidth: true,
+  opsWideMonitoring: true,
+  reportShape: "go|warn|block + one-line evidence",
+} as const;
 
 export function createAuditEvent(
   kind: XavierAuditKind,

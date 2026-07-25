@@ -1,6 +1,6 @@
 
 <!-- 187SKILLS first-class roster (release:validate) -->
-<!-- 187REPO 187CRAFT 187CREATE 187VIBE 187LAUNCH 187FREE 187RESEARCH 187SEO 187REVENUE 187DOCS 187LEARN 187TEST 187ACCESS+ 187VERSION 187PUBLISH 187NATASHA 187CHAIN 187GSAP 187TYPE 187MODEL 187SCROLL 187AUDIO 187VIZ 187MOTION 187HERO 187THEME 187AGENT-UI -->
+<!-- 187REPO 187CRAFT 187DEV 187CREATE 187VIBE 187LAUNCH 187FREE 187RESEARCH 187SEO 187REVENUE 187DOCS 187LEARN 187TEST 187ACCESS+ 187VERSION 187PUBLISH 187NATASHA 187CHAIN 187GSAP 187TYPE 187MODEL 187SCROLL 187AUDIO 187VIZ 187MOTION 187HERO 187THEME 187AGENT-UI -->
 <!-- NATASHA v3: see docs/NATASHA-ARCHITECTURE.md and docs/migrations/CHARLOTTE-TO-NATASHA.md -->
 # Agent Guide — 187webdesign / 187WEB
 
@@ -180,16 +180,40 @@ Operator explainer: `/brain` — local skills, NATASHA modules, Obsidian vault, 
 
 ## Multi-agent surface (Xavier Phase 2+)
 
-- **AgentKit parity:** `lib/agents/*-kit.ts` (charlotte, kali, natasha, yelena, xavier) + shared `agent-kit.ts` types. Pages under `/xavier`, `/natasha`, etc. render via `components/launch/AgentPage.tsx`.
+### Character model (product narrative)
+
+| Agent | Role | Equity |
+|---|---|---|
+| **CHARLOTTE** | **Main character** — default project manager + I.T. / engineering director (187DEV) | Peer depth; **self-balances** kit |
+| **NATASHA** | **Ecosystem** — multi-agent stack personification + external security | Peer depth with CHARLOTTE; **self-balances** kit |
+| **KALI** | **House cleaner** (with YELENA) — growth-surface / internal marketing hygiene (campaigns, SEO/revenue, free-stack, clean handoffs to CHARLOTTE); scoped, not full product face | Peer; **self-balances** |
+| **YELENA** | **House cleaner** (with KALI) — pre-launch internal safety/quality (CI, deps, IAM, Access+/Include+ dual gates); scoped internal systems | Peer; **self-balances** |
+| **XAVIER** | Oversees **all operations** via **small low-token single-purpose brood monitors**; final ship, council, assignment | ~2× peer; steps in on warn/block |
+
+- Peers keep their **own** ability balance (skills/prompts/tasks/chains). They do not steal each other’s department identity.
+- **KALI + YELENA** together clean **internal systems** only in some ecosystem areas — not main character (CHARLOTTE) and not full ecosystem operator (NATASHA). Department grid: Charlotte → Natasha → Kali → Yelena → Xavier.
+- **XAVIER brood** = ops-wide monitoring mesh: tiny **single-job** clones (equity watch, house-clean scope, gate pulse, ship blockers) with **low token bandwidth** — not multi-role generalists. Cap default **5** (`BROOD_CONCURRENCY_CAP` + `BROOD_DESIGN` in `xavier-audit.ts`). On warn/block he reassigns, team-ups, mutates, or kills. Runtime dispatch not fully wired — UI is the control-plane contract.
+
+### Implementation
+
+- **AgentKit parity:** `lib/agents/*-kit.ts` (charlotte, natasha, kali, yelena, xavier) + shared `agent-kit.ts` types. Pages under `/charlotte`, `/natasha`, `/xavier`, etc. render via `components/launch/AgentPage.tsx`.
 - **Xavier control plane** (premium UI, in-session only): `XavierControlPlane` wires `XavierCouncil` → `XavierBrood` → `XavierAuditLedger`. Shared audit events live in `lib/agents/xavier-audit.ts` (brood cap default **5**, kill-all confirm, Markdown export).
 - **WebHive shell:** `ProductShell` mounts SVG/R3F background + optional `WebHiveNetworkOverlay` / `WebHiveTelemetryOverlay` (both no-op under `prefers-reduced-motion`).
-- **Design source:** `docs/superpowers/specs/2026-07-21-xavier-agent-remix-design.md`. Branch work: `feat/xavier-phase2`.
+- **Design source:** `docs/superpowers/specs/2026-07-21-xavier-agent-remix-design.md`.
 
-Golden path for operators: open `/xavier` → call council → spawn brood clones → export audit MD. Runtime dispatch of real subagents is not wired yet; UI is the control-plane contract.
+Golden path: open `/charlotte` (main character / PM) or `/natasha` (ecosystem) for crew identity; open `/xavier` → council → brood → export audit MD when assignment or drift intervention is needed.
+
+### Sibling OS (HELIXos) — no hard dependency
+
+- **HELIXos** is a sibling multi-agent OS substrate ([LumenHelixLab/HELIXos](https://github.com/LumenHelixLab/HELIXos)). Only its Gate 2 Wasm execution boundary is fully implemented today.
+- **187WEB does not require HELIXos to install or run.** Optional future packs may bridge execution/audit; default profile stays Node suite + Dock.
+- Shared **transport-agnostic event envelope:** `lib/agentic/event-envelope.ts` (Dock IRC + future Helix bus + brood monitor reports).
+- ADRs: `docs/decisions/ADR-003-HELIXos-BOUNDARY.md`, `docs/decisions/ADR-004-AGENT-CAST-NAMESPACE.md`.
 
 ## Current state
 
-- `/` serves the dark 187WEB showcase.
+- `/` serves the dark 187WEB showcase (compressed suite hero + equal constellation + skills preview).
+- `/skills` is the full equal-weight skill roster (primary nav “Skills”).
 - `/187` is the full 187SKILLS system overview and interactive /187 command surface (includes `CommandPalette` and `CommandReference` components).
 - `/187kit` is the templates + scaffolds hub.
 - `/187demo` is the demo abilities index.
@@ -197,7 +221,11 @@ Golden path for operators: open `/xavier` → call council → spawn brood clone
 - `/187repo` is the slash-command reference for the 187SKILLS suite.
 - `/dock` serves **187DOCK** — local operator shell (IRC Inter-agent Relay Channel, agents, compile stream, Academy pilot). Golden path: `npm run dock:relay` then open `/dock`. Docs: `docs/187DOCK.md`.
 - `/187ai-eye` serves **187aiEYE** — compact Local Brain command UI (multi-agent rail + module toggles); prefer `/dock` for full operator modules.
-- `/xavier` serves **XAVIER** — final ship + council/brood/audit multi-agent control plane.
+- `/charlotte` serves **CHARLOTTE** — **main character**, default project manager + I.T. director (187DEV). Self-balances peer equity with NATASHA.
+- `/natasha` serves **NATASHA** — **ecosystem** operator (multi-agent stack) + external security. Peer equity; self-balances.
+- `/187dev` is the first-class software engineering skill (architecture, review, CI, resilience).
+- `/xavier` serves **XAVIER** — ops-wide oversight via low-token single-purpose brood monitors, final ship, council, assignment / team-up / mutants.
+
 - `/knotstore` is the Vault-style KNOTstore preview page.
 - `lib/knotstore/` is the pluggable agentic data layer (SQLite, KNOT point, hybrid backends).
 - `/187free`, `/187research`, `/187seo`, `/187revenue`, `/187docs`, `/187learn`, `/187test`, `/187access`, `/187version`, `/187publish` are skill showcase pages.

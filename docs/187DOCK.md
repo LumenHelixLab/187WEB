@@ -54,7 +54,14 @@ State: `~/.187web/last-compile.json`, `~/.187web/irc/history.json`.
 
 KNOT ledger, persona forge, Xavier embed, vault browser, domain depth — see plan / CHANGELOG Unreleased.
 
+## Event envelope (ecosystem)
+
+Dock IRC lines map into the shared **agentic event envelope** (`lib/agentic/event-envelope.ts`) so a future HELIXos IRC DMZ can share the same bus shape without locking Dock to one transport. Brood monitors use `type: "brood_monitor"` with `verdict: go|warn|block`.
+
+See `docs/decisions/ADR-003-HELIXos-BOUNDARY.md`.
+
 ## Related
 
 - Telemetry / OmniQube: Phase I nervous system (`PLAN.md`)
 - Skills: 187web-ecosystem, 187agent-ui (streaming / HITL patterns)
+- HELIXos sibling OS: optional execution boundary — not required to run Dock

@@ -1,5 +1,14 @@
 import { z } from "zod";
 
+/** Re-export shared agentic bus shape (ADR-003) for Dock consumers. */
+export {
+  type AgenticEventEnvelope,
+  type MonitorVerdict,
+  broodMonitorEvent,
+  ircToEnvelope,
+  parseAgenticEvent,
+} from "@/lib/agentic/event-envelope";
+
 /** Default Inter-agent Relay Channel rooms (v1). */
 export const DOCK_CHANNELS = [
   "#system",

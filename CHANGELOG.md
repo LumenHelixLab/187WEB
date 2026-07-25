@@ -1,11 +1,15 @@
 
 <!-- 187SKILLS first-class roster (release:validate) -->
-<!-- 187REPO 187CRAFT 187VIBE 187LAUNCH 187FREE 187RESEARCH 187SEO 187REVENUE 187DOCS 187LEARN 187TEST 187ACCESS+ 187VERSION 187PUBLISH 187NATASHA 187CHAIN 187GSAP 187TYPE 187MODEL 187SCROLL 187AUDIO 187VIZ 187MOTION 187HERO 187THEME 187AGENT-UI -->
+<!-- 187REPO 187CRAFT 187DEV 187VIBE 187LAUNCH 187FREE 187RESEARCH 187SEO 187REVENUE 187DOCS 187LEARN 187TEST 187ACCESS+ 187VERSION 187PUBLISH 187NATASHA 187CHAIN 187GSAP 187TYPE 187MODEL 187SCROLL 187AUDIO 187VIZ 187MOTION 187HERO 187THEME 187AGENT-UI -->
 # Changelog
 
 ## [Unreleased]
 
 ### Added
+- **Ecosystem boundary ADRs:** HELIXos sibling (no hard dep, optional Gate 2 later) + agent cast vs operator-module namespace; transport-agnostic `lib/agentic/event-envelope.ts` for Dock IRC / brood monitors / future Helix bus.
+- **187DEV** first-class engineering / I.T. skill (`/187dev`) directed by **CHARLOTTE** (main character: project manager + I.T. director), with skillchains (feature slice, bugfix, IJWOOTB installer/platform, hardening) and CRAFT/REPO/TEST boundary docs.
+- **Agent narrative:** CHARLOTTE = main character / PM / I.T.; **NATASHA** = ecosystem operator + security (peer equity, self-balance); **KALI+YELENA** = scoped internal house cleaners; **XAVIER** oversees **all ops** with small **low-token single-purpose brood monitors** (not fat clones) and can reassign, team-up, or spawn mutants on warn/block.
+- **Launch rebalance:** homepage suite-first thesis (not Access-only), equal **constellation** clusters (Craft vs Engineering split), kinetic chip CTAs, compressed scroll; **`/skills`** full roster with primary nav “Skills” (Access+/++ demoted to More); skill count badge → roster.
 - **187DOCK** local operator shell at `/dock` — nav modules (IRC, Agents, Compile, Academy/Review/Personas placeholders, deep-links to Xavier/Brain/KNOT/Labs), context side rail, and fail-soft offline banner. Inter-agent Relay Channel (IRC) with multi-room chat over the extended local relay (`npm run dock:relay`): SSE stream, `POST /irc/message`, history under `~/.187web/irc/`, compile events mirrored to `#system`.
 - **187WEB Academy pilot** in Dock (`?module=academy`): `content/academy` catalog, agentic-web Foundations course (3 lessons + low-stakes quiz), shell maps for design/development/security/deployment/marketing; lesson/quiz outcomes emit IRC `#academy` (and `#failures` on quiz fail).
 - `/187gsap`'s Effect Registry rebuilt to cover all 207 catalogued patterns as real, distinct previews (up from a 26-technique collapse) — a data-driven engine system (30 parameterized preview engines + 43 direct reuses of already-built lab demos) instead of hand-authoring 207 components, with owner-skill tabs, search, and incremental pagination so only ~24 cards mount at a time.
@@ -16,6 +20,7 @@
 - Docs and canonical skill files for all motion-lab skills.
 
 ### Changed
+- **Agent narrative:** **KALI + YELENA** framed as **house cleaners** for scoped internal systems hygiene (KALI: growth-surface/campaign/SEO/revenue/free-stack cleanup and clean handoffs to CHARLOTTE; YELENA: pre-launch CI/IAM/deps/Access+/Include+ safety gates). Together they do not own main character or full ecosystem; **XAVIER brood always oversees** their hygiene work. Kits (`kali-kit`, `yelena-kit`, `xavier-kit`) + `AGENTS.md` character model updated.
 - Removed `187QUANTUM` as a first-class skill; quantum topics now route through `187RESEARCH` (algorithms, circuits, resource estimates) and `187NATASHA` (claim audits, non-claim reviews).
 - Updated release-surface rosters and routing docs to reflect the final first-class skill set.
 

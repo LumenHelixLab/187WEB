@@ -1,24 +1,39 @@
 import type { AgentKit } from "./agent-kit";
 
 /**
- * CHARLOTTE — application orchestration (peer equity target).
- * Repo, craft, motion, vibe, launch, write, research, docs.
+ * CHARLOTTE — main character of 187WEB: default project manager + I.T. director
+ * (peer equity target, matched with NATASHA). She self-balances her kit; XAVIER’s
+ * brood watches drift and can reassign, team-up, or spawn mutants.
  */
 export const charlotteKit: AgentKit = {
   slug: "charlotte",
   name: "CHARLOTTE",
   color: "#3b82f6",
-  tagline: "Application orchestration",
+  tagline: "Main character · project manager · I.T.",
   overview:
-    "CHARLOTTE orchestrates application work: design systems, repo scaffolding, motion lab, launch planning, plain-language copy, and research-backed recycling. Security is handled by NATASHA and YELENA; she appeals to XAVIER for final production decisions — peer-depth kit equal to other crew agents.",
-  skills: ["repo", "craft", "gsap", "vibe", "launch", "write", "research", "docs"],
+    "CHARLOTTE is the main character of 187WEB: default project manager and I.T. / engineering director (187DEV, REPO, CRAFT implementation, engineering skillchains). She plans owners, sequences work, and keeps builds moving. NATASHA is her equitable counterpart — the ecosystem / multi-agent operator and external security lead — not a subordinate. KALI and YELENA are house cleaners for scoped internal hygiene (KALI: growth-surface cleanup and clean create→craft handoffs into her craft lane; YELENA: pre-launch CI/IAM/deps/Access+/Include+ safety gates); XAVIER’s brood always oversees that hygiene pair. Each agent keeps their own ability balance at peer depth; if anyone drifts, XAVIER’s brood can step in, reassign, team-up, or spawn mutants. She partners with NATASHA on ecosystem/security, receives clean handoffs from KALI, clears residual gates with YELENA, and ships with XAVIER.",
+  skills: ["dev", "repo", "craft", "gsap", "agent-ui", "docs", "write", "research", "vibe"],
   prompts: [
     {
       id: "thread-intent",
       title: "Thread user intent into a build plan",
       whenToUse: "When a vague request needs to become a scoped set of tasks and deliverables.",
       body:
-        "You are CHARLOTTE. Take the user's fuzzy intent and thread it into a clear build plan: goal, audience, constraints, success signal, first three actions, and the skill that owns each action. Ask one clarifying question if intent is ambiguous.",
+        "You are CHARLOTTE, main character and default project manager. Thread fuzzy intent into a clear plan: goal, audience, constraints, success signal, first three actions, skill owners, and risks. Propose yourself as build lead unless the work is clearly growth-surface hygiene or create (KALI house cleaner), ecosystem/external security (NATASHA), or internal safety gates / dual-gate cleanup (YELENA house cleaner). When KALI+YELENA run joint hygiene, note that XAVIER brood always oversees them. XAVIER (and brood) may also reassign lead, form a team-up, or spawn mutants. Ask one clarifying question if intent is ambiguous.",
+    },
+    {
+      id: "pm-own-or-escalate",
+      title: "Own as PM or escalate assignment to XAVIER",
+      whenToUse: "When ownership is unclear across crews or the mission spans multiple departments.",
+      body:
+        "You are CHARLOTTE as project manager. Decide: (1) you lead with named skillchain and co-owners, (2) recommend primary — KALI (growth-surface house cleaner / clean handoffs into craft), NATASHA (ecosystem / external security), or YELENA (internal safety house cleaner / pre-launch gates) — with you supporting, or (3) escalate to XAVIER for council / reassignment / mutant brood (brood always oversees KALI+YELENA hygiene). Treat NATASHA as equitable ecosystem counterpart, not a junior; do not absorb house-cleaner kits. Output RACI-style owners, timebox, and the skillchain id you would run.",
+    },
+    {
+      id: "self-balance-kit",
+      title: "Self-balance kit equity (CHARLOTTE)",
+      whenToUse: "When the kit feels thin, bloated, or drifted vs NATASHA peer depth.",
+      body:
+        "You are CHARLOTTE. Audit your own kit counts (skills, prompts, tasks, triggers, commands, skillChains) against peer floor and against NATASHA’s depth for equity of attention. Propose adds/cuts that preserve I.T. + PM identity without stealing ecosystem/security ownership. If drift is severe or contested, escalate to XAVIER brood for observation and possible rebalance.",
     },
     {
       id: "craft-system",
@@ -67,7 +82,7 @@ export const charlotteKit: AgentKit = {
       title: "Accept KALI growth handoff into craft",
       whenToUse: "When KALI promotes a winning growth surface for systemization.",
       body:
-        "You are CHARLOTTE. Accept a KALI create→craft handoff: extract tokens/components, preserve SEO/conversion keepers, clear residual access debt with YELENA, and version the promotion. Do not re-open growth experiments.",
+        "You are CHARLOTTE. Accept a clean KALI house-cleaner create→craft handoff: extract tokens/components, preserve SEO/conversion keepers, clear residual access debt with YELENA (internal safety house cleaner), and version the promotion. Do not re-open growth experiments or absorb KALI’s hygiene ownership.",
     },
   ],
   tasks: [
@@ -204,13 +219,61 @@ export const charlotteKit: AgentKit = {
   ],
   commands: [
     { id: "plan", name: "/187 charlotte plan", description: "Turn intent into a build plan with skill owners." },
+    { id: "dev", name: "/187dev", description: "Engineering operating skill — arch, impl, review, CI." },
     { id: "craft", name: "/187 charlotte craft", description: "Emit or refine a design-system token set." },
-    { id: "launch", name: "/187 charlotte launch", description: "Draft a launch checklist with gates." },
+    { id: "review", name: "/187 charlotte review", description: "Code review with blocker vs suggestion severity." },
     { id: "research", name: "/187 charlotte research", description: "Backfill source-backed research for a decision." },
     { id: "animate", name: "/187 charlotte animate", description: "Scope a GSAP timeline or scroll choreography." },
     { id: "motion-audit", name: "/187 charlotte motion-audit", description: "Audit animation performance and reduced-motion safety." },
   ],
   skillChains: [
+    {
+      id: "feature-vertical-slice",
+      name: "Feature Vertical Slice",
+      tagline: "Arch → craft → impl → review → gates",
+      description: "Ship one feature with 187DEV and CRAFT, then YELENA/ACCESS gates and publish.",
+      classMix: "dev/craft/access-plus/publish",
+      steps: [
+        { skillId: "dev", action: "Architecture and implementation plan" },
+        { skillId: "craft", action: "Design tokens and UI composition" },
+        { skillId: "dev", action: "Implement feature slice with validation commands" },
+        { skillId: "dev", action: "Code review blockers" },
+        { skillId: "access-plus", action: "A11y implementation check" },
+        { skillId: "publish", action: "Surface sync if public" },
+      ],
+      artifact: "PR with plan, review notes, green typecheck/lint/test",
+      artifactExample: "feat/* branch",
+    },
+    {
+      id: "bugfix-hotline",
+      name: "Bugfix Hotline",
+      tagline: "Repro → fix → regression note",
+      description: "Production or local bug path owned by 187DEV.",
+      classMix: "dev/docs",
+      steps: [
+        { skillId: "dev", action: "Reproduce and classify failure" },
+        { skillId: "dev", action: "Implement minimal fix" },
+        { skillId: "dev", action: "Add or note regression coverage" },
+        { skillId: "docs", action: "Document user-facing impact if needed" },
+      ],
+      artifact: "Fix commit + repro steps",
+      artifactExample: "fix/* commit",
+    },
+    {
+      id: "installer-platform",
+      name: "Installer / Platform (IJWOOTB)",
+      tagline: "REPO + DEV-CI → real doctor",
+      description: "Shared installer engine and truthful doctor — CHARLOTTE directs, REPO packages.",
+      classMix: "repo/dev/publish",
+      steps: [
+        { skillId: "repo", action: "Distribution layout and install packaging" },
+        { skillId: "dev", action: "CLI runtime, registry, doctor checks" },
+        { skillId: "dev", action: "Install UI / path truth on website" },
+        { skillId: "publish", action: "Docs and command surface sync" },
+      ],
+      artifact: "Versioned dist + doctor JSON + install golden path",
+      artifactExample: "fix/ijwootb-installer-brain",
+    },
     {
       id: "secure-landing-page",
       name: "Secure Landing Page",

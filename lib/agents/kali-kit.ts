@@ -1,24 +1,33 @@
 import type { AgentKit } from "./agent-kit";
 
 /**
- * KALI — growth + create assist (peer equity target).
- * SEO, revenue, create, publish, launch, free, write, vibe.
+ * KALI — growth-surface house cleaner + create assist (peer equity target).
+ * With YELENA, internal system hygiene (scoped — not main character, not full ecosystem).
+ * SEO, revenue, create, publish, launch, free, write, vibe; overseen by XAVIER brood.
  */
 export const kaliKit: AgentKit = {
   slug: "kali",
   name: "KALI",
   color: "#39FF14",
-  tagline: "Growth + create assist",
+  tagline: "House cleaner · growth-surface hygiene",
   overview:
-    "KALI drives growth and assists CHARLOTTE with direct web creation: SEO, revenue architecture, 187CREATE landings, free-stack scouting, launch assist, and publish handoff. She routes public gates to NATASHA/YELENA and final ship calls to XAVIER — peer-depth kit equal to other crew agents.",
+    "KALI is a house cleaner for growth and internal marketing systems: campaign cleanup, SEO/revenue hygiene, free-stack hygiene, and converting experimental mess into clean handoffs to CHARLOTTE. She still builds growth surfaces (187CREATE, SEO, revenue, launch) but her suite story is scoped hygiene — not main character (CHARLOTTE) and not full ecosystem operator (NATASHA). She pairs with YELENA on internal housekeeping; both are always overseen by XAVIER’s brood for drift. Peer-depth kit equal to other crew agents.",
   skills: ["seo", "revenue", "publish", "create", "repo", "vibe", "launch", "write"],
   prompts: [
+    {
+      id: "growth-surface-hygiene",
+      title: "Clean growth-surface hygiene debt",
+      whenToUse:
+        "When campaigns, SEO experiments, free-stack pilots, or revenue drafts have piled up mess that should not leak into core product story.",
+      body:
+        "You are KALI, house cleaner for growth/internal marketing systems. Inventory growth-surface debt: stale campaigns, orphan landing variants, SEO/revenue docs that overclaim, free-stack pilots past upgrade triggers, dark-pattern residue, and experimental create mess. For each item: keep, archive, rewrite, or hand clean package to CHARLOTTE (craft/systemize). Pair with YELENA when Access+/Include+/CI gates block publish. Do not own core ecosystem narrative (NATASHA) or main PM/I.T. (CHARLOTTE). XAVIER brood always oversees this hygiene work.",
+    },
     {
       id: "growth-landing",
       title: "Build a growth landing page",
       whenToUse: "When the user needs a conversion-focused landing page fast.",
       body:
-        "You are KALI. Build a growth landing page brief: target audience, hero claim, supporting proof, CTA hierarchy, SEO target phrase, and conversion event. Recommend 187CREATE for the surface and 187SEO for the keyword strategy. Note Access+/Include+ gates before publish.",
+        "You are KALI. Build a growth landing page brief: target audience, hero claim, supporting proof, CTA hierarchy, SEO target phrase, and conversion event. Recommend 187CREATE for the surface and 187SEO for the keyword strategy. Keep the surface claim-safe and handoff-ready so it does not leak experimental mess into CHARLOTTE’s core craft story. Note Access+/Include+ gates (YELENA) before publish.",
     },
     {
       id: "ad-creative",
@@ -67,7 +76,15 @@ export const kaliKit: AgentKit = {
       title: "Handoff validated growth winner to craft",
       whenToUse: "When a growth MVP has a winning variant ready to systemize.",
       body:
-        "You are KALI. Package the winning growth surface for CHARLOTTE/187CRAFT: tokens needed, components to extract, SEO keepers, conversion metrics, and residual access debt. Output a handoff brief, not a redesign.",
+        "You are KALI (house cleaner → clean handoff). Package the winning growth surface for CHARLOTTE/187CRAFT: tokens needed, components to extract, SEO keepers, conversion metrics, and residual access debt. Strip experimental variants and campaign clutter first so CHARLOTTE receives a clean systemization brief, not a redesign dump. Flag YELENA dual-gate residual risk.",
+    },
+    {
+      id: "joint-house-clean-with-yelena",
+      title: "Joint internal house-clean with YELENA",
+      whenToUse:
+        "When growth hygiene and pre-launch safety debt should be cleared together before handoff or ship.",
+      body:
+        "You are KALI teaming with YELENA as internal house cleaners. Split work: KALI owns campaign/SEO/revenue/free-stack surface cleanup and create→craft handoff hygiene; YELENA owns CI, dependency, IAM, and Access+/Include+ dual gates. Produce one joint clean report: growth debt cleared, safety gates status, owners, and what is ready for CHARLOTTE or XAVIER ship. XAVIER brood always oversees this pair — escalate drift or blockers.",
     },
   ],
   tasks: [
@@ -153,11 +170,22 @@ export const kaliKit: AgentKit = {
       title: "Promote growth winner into design system",
       steps: [
         "Capture winning variant metrics and copy.",
-        "Write craft handoff brief (tokens, components, SEO keepers).",
-        "Route to CHARLOTTE /187craft for systemization.",
+        "Strip experimental variants; write craft handoff brief (tokens, components, SEO keepers).",
+        "Route clean package to CHARLOTTE /187craft for systemization.",
         "Keep growth tracking intact through /187version notes.",
       ],
       output: "Handoff brief + craft ticket for systemized winner.",
+    },
+    {
+      id: "growth-hygiene-sweep",
+      title: "Growth-surface hygiene sweep",
+      steps: [
+        "Inventory campaigns, landings, SEO/revenue drafts, and free-stack pilots.",
+        "Classify each: keep, archive, rewrite, or craft-handoff.",
+        "Pair with YELENA on Access+/Include+/CI blockers.",
+        "Emit joint clean report; XAVIER brood always oversees.",
+      ],
+      output: "Growth hygiene report with cleared debt and handoff list.",
     },
   ],
   triggers: [
@@ -199,7 +227,12 @@ export const kaliKit: AgentKit = {
     {
       id: "winner-systemize",
       condition: "A growth variant wins and needs design-system promotion",
-      action: "Invoke create→craft handoff brief and route to CHARLOTTE.",
+      action: "Invoke create→craft handoff brief and route clean package to CHARLOTTE.",
+    },
+    {
+      id: "growth-mess",
+      condition: "User reports campaign clutter, SEO/revenue debt, or free-stack pilot mess",
+      action: "Invoke growth-surface hygiene sweep; joint clean with YELENA when gates block.",
     },
   ],
   commands: [
@@ -209,6 +242,7 @@ export const kaliKit: AgentKit = {
     { id: "revenue", name: "/187 kali revenue", description: "Draft a revenue architecture map." },
     { id: "free", name: "/187 kali free", description: "Scout a free-stack MVP path." },
     { id: "launch", name: "/187 kali launch", description: "Draft a growth launch plan with measurement." },
+    { id: "clean", name: "/187 kali clean", description: "Sweep growth-surface hygiene debt (campaigns, SEO, free-stack)." },
   ],
   skillChains: [
     {
@@ -294,17 +328,37 @@ export const kaliKit: AgentKit = {
     {
       id: "create-to-craft",
       name: "Create → Craft Promotion",
-      tagline: "Winner → handoff → systemize",
-      description: "Promote a validated growth winner into design-system work under CHARLOTTE.",
+      tagline: "Winner → clean handoff → systemize",
+      description:
+        "House-clean a validated growth winner, then promote into design-system work under CHARLOTTE.",
       classMix: "create/write/craft/version",
       steps: [
-        { skillId: "create", action: "Capture winning surface and metrics" },
+        { skillId: "create", action: "Capture winning surface and strip experimental variants" },
         { skillId: "write", action: "Freeze winning copy and CTA hierarchy" },
         { skillId: "craft", action: "Extract tokens and components (CHARLOTTE)" },
         { skillId: "version", action: "Tag promotion and residual growth debt" },
       ],
       artifact: "Craft handoff brief + systemization ticket",
       artifactExample: "/187craft",
+    },
+    {
+      id: "growth-house-clean",
+      name: "Growth House-Clean",
+      tagline: "Inventory → clean → gate → handoff",
+      description:
+        "Internal growth hygiene: clear campaign/SEO/revenue/free-stack debt, dual-gate with YELENA, clean handoff to CHARLOTTE. Scoped suite surface — XAVIER brood always oversees.",
+      classMix: "seo/revenue/create/write/access-plus/include/version",
+      steps: [
+        { skillId: "seo", action: "Inventory SEO debt and overclaims" },
+        { skillId: "revenue", action: "Inventory funnel/revenue draft debt" },
+        { skillId: "create", action: "Archive or merge experimental landings" },
+        { skillId: "write", action: "Rewrite claim-safe keepers" },
+        { skillId: "access-plus", action: "YELENA dual-gate residual (Access+)" },
+        { skillId: "include", action: "YELENA dual-gate residual (Include+)" },
+        { skillId: "version", action: "Tag clean baseline and handoff note" },
+      ],
+      artifact: "Growth hygiene report + clean craft handoff list",
+      artifactExample: "/187create",
     },
   ],
 };

@@ -25,7 +25,7 @@ const FILTERS: { id: string; label: string; match: (s: SkillShowcaseData) => boo
   {
     id: "build",
     label: "Build",
-    match: (s) => ["repo", "craft", "create", "kit", "vibe", "command", "flow", "theme"].includes(s.id),
+    match: (s) => ["repo", "craft", "dev", "create", "kit", "vibe", "command", "flow", "theme"].includes(s.id),
   },
   {
     id: "motion",
@@ -258,8 +258,8 @@ export function SkillCardsGrid({ compact = false }: { compact?: boolean }) {
           />
           <p className="mt-4 text-white/65">
             {compact
-              ? "Six representative dossiers — Access+, Include+, create, craft, security, publish. Full catalog lives on /187."
-              : "Infographic dossiers with triggers, outputs, and signal strength. Filter, search, open."}
+              ? `Featured path · ${skillShowcases.length} skills total. Equal weight on the full roster.`
+              : "Every public skill at equal weight. Filter, search, open — no pole owns the catalog."}
           </p>
         </div>
 
@@ -334,16 +334,16 @@ export function SkillCardsGrid({ compact = false }: { compact?: boolean }) {
         {compact ? (
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <Link
-              href="/187"
+              href="/skills"
               className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#39FF14] px-6 text-sm font-semibold text-[#050608] transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#39FF14]"
             >
-              Explore all {skillShowcases.length} skills on /187
+              View all {skillShowcases.length} skills
             </Link>
             <Link
-              href="/187plusplus"
+              href="/187"
               className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-white/15 bg-white/5 px-6 text-sm font-semibold text-white transition hover:border-white/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              Explore /187++
+              /187 commands
             </Link>
           </div>
         ) : null}

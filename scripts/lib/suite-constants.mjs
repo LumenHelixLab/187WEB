@@ -6,6 +6,7 @@
 export const FIRST_CLASS_SKILLS = [
   { id: "repo", name: "187REPO", route: null, docs: null },
   { id: "craft", name: "187CRAFT", route: null, docs: null },
+  { id: "dev", name: "187DEV", route: "dev", docs: "187DEV" },
   { id: "create", name: "187CREATE", route: "create", docs: "187CREATE" },
   { id: "vibe", name: "187VIBE", route: null, docs: null },
   { id: "launch", name: "187LAUNCH", route: null, docs: null },
