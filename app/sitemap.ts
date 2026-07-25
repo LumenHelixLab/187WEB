@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/187",
     "/about",
     "/brain",
+    "/dock",
     "/install",
     "/showcase",
     "/187plusplus",

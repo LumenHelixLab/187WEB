@@ -79,8 +79,11 @@ export function EyeShell({ manifestIndex, initialRelay }: EyeShellProps) {
     es.onmessage = (e) => {
       if (cancelled) return;
       try {
+        const data = JSON.parse(e.data) as { type?: string };
+        // Dock relay also emits IRC / agent events — only apply compile-shaped payloads.
+        if (data?.type && data.type !== "compile") return;
         gotLive = true;
-        applyCompile(JSON.parse(e.data));
+        applyCompile(data);
       } catch {
         /* ignore */
       }
@@ -111,6 +114,12 @@ export function EyeShell({ manifestIndex, initialRelay }: EyeShellProps) {
         <p className="mt-2 font-mono text-xs text-[#4a4a4a]">
           Obsidian Local Brain · multi-agent orchestration · hyper-skilled sub-agents
         </p>
+        <p className="mt-3 font-mono text-xs">
+          <Link href="/dock" className="text-[#39ff14] hover:underline">
+            Open 187DOCK
+          </Link>
+          <span className="text-[#4a4a4a]"> — full local operator shell (IRC + modules)</span>
+        </p>
       </header>
 
       {/* Worst-state-first (RESILIENCE.md): a visitor with no local relay gets
@@ -121,10 +130,14 @@ export function EyeShell({ manifestIndex, initialRelay }: EyeShellProps) {
             <p className="font-mono text-sm text-white">No relay detected</p>
             <p className="mx-auto mt-2 max-w-md font-mono text-xs leading-relaxed text-[#8a8a8a]">
               This dashboard mirrors a local orchestrator. Run{" "}
-              <code className="rounded bg-[#2a2a2a] px-1.5 py-0.5 text-[#39ff14]">187power</code> on
-              your machine and it connects to{" "}
-              <code className="rounded bg-[#2a2a2a] px-1.5 py-0.5 text-[#39ff14]">{relayBase}</code>{" "}
-              automatically. The panels below show the idle layout until then.
+              <code className="rounded bg-[#2a2a2a] px-1.5 py-0.5 text-[#39ff14]">npm run dock:relay</code>{" "}
+              (or 187power) on your machine; it connects to{" "}
+              <code className="rounded bg-[#2a2a2a] px-1.5 py-0.5 text-[#39ff14]">{relayBase}</code>.
+              Prefer{" "}
+              <Link href="/dock" className="text-[#39ff14] hover:underline">
+                /dock
+              </Link>{" "}
+              for IRC + full modules.
             </p>
           </div>
         </div>

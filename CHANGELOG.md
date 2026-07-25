@@ -6,6 +6,8 @@
 ## [Unreleased]
 
 ### Added
+- **187DOCK** local operator shell at `/dock` — nav modules (IRC, Agents, Compile, Academy/Review/Personas placeholders, deep-links to Xavier/Brain/KNOT/Labs), context side rail, and fail-soft offline banner. Inter-agent Relay Channel (IRC) with multi-room chat over the extended local relay (`npm run dock:relay`): SSE stream, `POST /irc/message`, history under `~/.187web/irc/`, compile events mirrored to `#system`.
+- **187WEB Academy pilot** in Dock (`?module=academy`): `content/academy` catalog, agentic-web Foundations course (3 lessons + low-stakes quiz), shell maps for design/development/security/deployment/marketing; lesson/quiz outcomes emit IRC `#academy` (and `#failures` on quiz fail).
 - `/187gsap`'s Effect Registry rebuilt to cover all 207 catalogued patterns as real, distinct previews (up from a 26-technique collapse) — a data-driven engine system (30 parameterized preview engines + 43 direct reuses of already-built lab demos) instead of hand-authoring 207 components, with owner-skill tabs, search, and incremental pagination so only ~24 cards mount at a time.
 - Agentic-web frontend first-class skill `187AGENT-UI` — streaming-token DOM rendering, HITL input mechanics, pub/sub agent event bus, and agent-flavored data-viz mapping, with a 6-demo interactive lab at `/187agent-ui`. Routes GSAP/motion, WebGL rendering, and resilience concerns to their owning skills.
 - Growth-first first-class skill `187CREATE` with canonical skill file, docs, showcase route, and model adapters.

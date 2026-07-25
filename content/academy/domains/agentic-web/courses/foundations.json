@@ -1,0 +1,85 @@
+{
+  "id": "foundations",
+  "domainId": "agentic-web",
+  "title": "Agentic Web Foundations",
+  "level": "intermediate",
+  "summary": "Core frontend muscle for production agent cockpits: async orchestration, streaming DOM, HITL, pub/sub, and memory safety.",
+  "lessons": [
+    {
+      "id": "agentic-logic",
+      "title": "Agentic logic layer (JS state & async)",
+      "minutes": 12,
+      "body": "## Why this matters\n\nAgentic UIs need **private per-module state** and sequences that **pause on inference**, not fixed timelines.\n\n## Skills\n\n- **Lexical scoping & closures** — keep each agent instance's queue and status private; never hang shared globals across concurrent agents.\n- **async / await & generators** — drive Idle → Thinking → Acting transitions that wait for streamed tokens or tool results.\n- **Event loop vs paint** — do not flood microtasks so the browser cannot paint; yield so Stop remains clickable.\n\n## Practice\n\nOpen `/187agent-ui` and walk the **Agent status chip** + **stream** demos. Note how stop is checked every token, not only at batch flush.\n\n## Route ownership\n\nOwned by **187AGENT-UI**. Timeline polish routes to **187GSAP** / **187MOTION**."
+    },
+    {
+      "id": "streaming-dom",
+      "title": "Streaming DOM without thrash",
+      "minutes": 15,
+      "body": "## Problem\n\nLLM tokens and tool logs arrive faster than the main thread can reflow. Naive `innerHTML +=` freezes the tab and delays HITL.\n\n## Patterns\n\n1. **rAF batching** — queue tokens; flush once per animation frame.\n2. **Read/write separation** — never interleave geometry reads with style writes in the same flush.\n3. **Coalesce high-frequency logs** — 60 Hz tool events become one paint.\n4. **Bulk inject** — large tool-result sets enter a virtual window or single batched DOM update.\n\n## Practice\n\nUse the **StreamRenderer** demo: start a stream, hit **Stop** mid-flight. The control must land within one token.\n\n## Failure modes (store these)\n\n- Appending per-token without batching\n- Hiding a stalled agent behind endless spinners\n- Stop button that only checks after a full batch"
+    },
+    {
+      "id": "hitl-and-bus",
+      "title": "HITL, event bus, and session dispose",
+      "minutes": 14,
+      "body": "## HITL contract\n\n- Pointer Events unify desktop/touch for drag-to-constrain regions.\n- Throttle/debounce protect the agent from spam — **never** delay a genuine Stop.\n- Visible interrupt === actual interrupt signal.\n\n## Pub/sub\n\nBroadcast typed events (`AGENT_THINKING`, `TOOL_EXECUTED`, `AGENT_ERROR`) to disconnected UI regions. Subscribers must unsubscribe on session reset.\n\n## Long-lived agents\n\n- Dispose rAF, listeners, and canvas contexts when switching agents.\n- Lazy-load heavy viz modules only in a visualization state.\n- Prefer `requestIdleCallback` (or idle polyfill) for non-critical logs.\n\n## Practice\n\nWalk **Constraint canvas**, **Event bus fan-out**, and **Throttle race** on `/187agent-ui`.\n\n## Ethics\n\nLabel synthetic confidence/demo data. Respect `prefers-reduced-motion` with static state equivalents."
+    }
+  ],
+  "assessment": {
+    "id": "foundations-check",
+    "title": "Foundations knowledge check",
+    "purpose": "Low-stakes check that streaming, HITL, and ownership routing are understood before promoting agent talents.",
+    "stakes": "low",
+    "biasNote": "Items test engineering practice, not cultural knowledge. No timed high-stakes gate.",
+    "dataUse": "Scores stay in the browser session and optional local IRC #academy lines. No PII collected.",
+    "items": [
+      {
+        "id": "q1",
+        "prompt": "How should streamed tokens enter the DOM under high frequency?",
+        "options": [
+          { "id": "a", "label": "innerHTML += for every token immediately" },
+          { "id": "b", "label": "Queue tokens and flush once per animation frame" },
+          { "id": "c", "label": "Block the main thread until the full answer arrives" },
+          { "id": "d", "label": "Only render after the user scrolls" }
+        ],
+        "correctOptionId": "b",
+        "explanation": "rAF batching keeps paints coherent and leaves the main thread free for HITL."
+      },
+      {
+        "id": "q2",
+        "prompt": "A Stop control during streaming must…",
+        "options": [
+          { "id": "a", "label": "Wait until the current batch finishes, always" },
+          { "id": "b", "label": "Only hide the spinner, not stop the agent" },
+          { "id": "c", "label": "Interrupt the real work within one token / tight loop check" },
+          { "id": "d", "label": "Debounce for 2s to avoid accidents" }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Visible Stop and actual interrupt must be the same signal; never throttle genuine cancel."
+      },
+      {
+        "id": "q3",
+        "prompt": "Full WebGL embedding-space exploration belongs primarily to…",
+        "options": [
+          { "id": "a", "label": "187AGENT-UI only" },
+          { "id": "b", "label": "187VIZ / 187HERO (agent-ui owns data→visual mapping)" },
+          { "id": "c", "label": "187SEO" },
+          { "id": "d", "label": "187REVENUE" }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Agent-ui maps agent data to visual properties; heavy 3D/WebGL stays with viz/hero."
+      },
+      {
+        "id": "q4",
+        "prompt": "When switching from Agent A to Agent B, you should…",
+        "options": [
+          { "id": "a", "label": "Leave old rAF loops and bus subscribers running" },
+          { "id": "b", "label": "Dispose listeners, rAF, and GPU resources for the prior session" },
+          { "id": "c", "label": "Reload the entire browser only" },
+          { "id": "d", "label": "Disable reduced-motion permanently" }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Long-lived multi-agent UIs crash from accumulated listeners and geometries without dispose."
+      }
+    ]
+  }
+}

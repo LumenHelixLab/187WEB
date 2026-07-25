@@ -195,7 +195,8 @@ Golden path for operators: open `/xavier` → call council → spawn brood clone
 - `/187demo` is the demo abilities index.
 - `/install` is the cross-platform CLI installer page + documentation.
 - `/187repo` is the slash-command reference for the 187SKILLS suite.
-- `/187ai-eye` serves **187aiEYE** — standalone Local Brain command UI (multi-agent rail + module toggles).
+- `/dock` serves **187DOCK** — local operator shell (IRC Inter-agent Relay Channel, agents, compile stream, Academy pilot). Golden path: `npm run dock:relay` then open `/dock`. Docs: `docs/187DOCK.md`.
+- `/187ai-eye` serves **187aiEYE** — compact Local Brain command UI (multi-agent rail + module toggles); prefer `/dock` for full operator modules.
 - `/xavier` serves **XAVIER** — final ship + council/brood/audit multi-agent control plane.
 - `/knotstore` is the Vault-style KNOTstore preview page.
 - `lib/knotstore/` is the pluggable agentic data layer (SQLite, KNOT point, hybrid backends).

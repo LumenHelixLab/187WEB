@@ -1,0 +1,72 @@
+{
+  "version": "0.1.0",
+  "title": "187WEB Academy",
+  "domains": [
+    {
+      "id": "agentic-web",
+      "name": "Agentic Web Engineering",
+      "tagline": "Streaming DOM, HITL, event bus, and long-lived agent UI muscle",
+      "status": "pilot",
+      "personaAffinity": ["xavier", "charlotte"],
+      "skills": ["agent-ui", "gsap", "viz", "motion"],
+      "outcomes": [
+        "Batch high-frequency agent output without layout thrash",
+        "Wire real HITL stop/constrain controls",
+        "Map agent data to visuals without reflow storms",
+        "Dispose session resources when switching agents"
+      ],
+      "courseIds": ["foundations"]
+    },
+    {
+      "id": "design",
+      "name": "Design Craft",
+      "tagline": "Tokens, layout, and award-caliber visual systems",
+      "status": "shell",
+      "personaAffinity": ["charlotte"],
+      "skills": ["craft", "theme", "vibe", "access-plus"],
+      "outcomes": ["Apply 187WEB design tokens without re-art-directing brand"],
+      "courseIds": []
+    },
+    {
+      "id": "development",
+      "name": "Development",
+      "tagline": "Server-first React/Next, perf budgets, resilience",
+      "status": "shell",
+      "personaAffinity": ["charlotte"],
+      "skills": ["craft", "agent-ui", "repo"],
+      "outcomes": ["Ship static-export-safe App Router surfaces"],
+      "courseIds": []
+    },
+    {
+      "id": "security",
+      "name": "Security (defensive)",
+      "tagline": "Threat modeling, a11y-as-security, chain ethics — no live exploits",
+      "status": "shell",
+      "personaAffinity": ["natasha", "yelena"],
+      "skills": ["natasha", "chain", "access-plus"],
+      "outcomes": ["Run defensive reviews with synthetic canaries only"],
+      "safetyNote": "No live exploits, auth bypass, or paywall evasion.",
+      "courseIds": []
+    },
+    {
+      "id": "deployment",
+      "name": "Deployment & Ship",
+      "tagline": "CI, version stamps, publish gates, Pages discipline",
+      "status": "shell",
+      "personaAffinity": ["xavier"],
+      "skills": ["repo", "version", "publish"],
+      "outcomes": ["Follow human-gated merge for production Pages deploys"],
+      "courseIds": []
+    },
+    {
+      "id": "marketing",
+      "name": "Marketing & Growth",
+      "tagline": "Launch, create, SEO, ethical revenue — claim-safe copy",
+      "status": "shell",
+      "personaAffinity": ["kali"],
+      "skills": ["launch", "create", "seo", "revenue"],
+      "outcomes": ["Draft claim-safe growth surfaces without fabricated metrics"],
+      "courseIds": []
+    }
+  ]
+}

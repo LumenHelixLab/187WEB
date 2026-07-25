@@ -162,6 +162,19 @@ See `docs/187-MODULES.md`.
 | `E187WEB_POWER_MODE` | Force `high`, `low`, or `standard` power mode. |
 | `E187WEB_CWD` | Override the directory used for folder routing. |
 | `E187WEB_RELAY_URL` | Telemetry relay URL (default `http://localhost:18780`). |
+| `NEXT_PUBLIC_E187WEB_RELAY_URL` | Browser-facing relay base for `/dock` and `/187ai-eye` (default `http://localhost:18780`). |
+| `E187WEB_RELAY_PORT` | Port for `npm run dock:relay` (default `18780`). |
+
+### Local operator dock (repo clone)
+
+After `npm install` in this repository:
+
+```bash
+npm run dock:relay   # SSE + IRC relay on :18780
+npm run dev          # open http://localhost:3000/dock
+```
+
+See [`docs/187DOCK.md`](187DOCK.md) for IRC channels, Academy pilot, and relay endpoints.
 
 ## Updating
 
