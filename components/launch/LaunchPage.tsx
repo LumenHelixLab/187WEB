@@ -17,18 +17,18 @@ import { Constellation } from "./Constellation";
 const SKILL_COUNT = skillShowcases.length;
 
 const HERO_CHIPS: { href: string; label: string; color: string }[] = [
-  { href: "/187craft", label: "craft", color: "#39FF14" },
+  { href: "/187dev", label: "dev", color: "#38bdf8" },
+  { href: "/187craft", label: "craft", color: "#0d9488" },
   { href: "/187create", label: "create", color: "#22d3ee" },
   { href: "/187gsap", label: "gsap", color: "#a855f7" },
   { href: "/187access", label: "access+", color: "#22c55e" },
   { href: "/187include", label: "include+", color: "#a855f7" },
   { href: "/187seo", label: "seo", color: "#34d399" },
-  { href: "/187launch", label: "launch", color: "#fbbf24" },
-  { href: "/187research", label: "research", color: "#3b82f6" },
+  { href: "/187repo", label: "repo", color: "#94a3b8" },
   { href: "/187publish", label: "publish", color: "#f97316" },
   { href: "/dock", label: "dock", color: "#39FF14" },
   { href: "/187agent-ui", label: "agent-ui", color: "#60a5fa" },
-  { href: "/187theme", label: "theme", color: "#a78bfa" },
+  { href: "/charlotte", label: "charlotte", color: "#3b82f6" },
 ];
 
 const SUITE_STATS = [
@@ -97,9 +97,9 @@ function Hero() {
             />
 
             <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-white/65 sm:text-lg sm:leading-8">
-              Craft, create, motion, access, ship, research, ops — first-class skills with one grammar:{" "}
-              <code className="text-[#39FF14]">/187</code>. Access+ and Include+ stay premier peers, not the only
-              story.
+              Craft, <strong className="text-white">engineering</strong>, create, motion, access, ship, ops —
+              first-class skills with one grammar: <code className="text-[#39FF14]">/187</code>. CHARLOTTE directs
+              I.T.; Access+ and Include+ stay premier peers, not the only story.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">

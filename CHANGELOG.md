@@ -1,12 +1,13 @@
 
 <!-- 187SKILLS first-class roster (release:validate) -->
-<!-- 187REPO 187CRAFT 187VIBE 187LAUNCH 187FREE 187RESEARCH 187SEO 187REVENUE 187DOCS 187LEARN 187TEST 187ACCESS+ 187VERSION 187PUBLISH 187NATASHA 187CHAIN 187GSAP 187TYPE 187MODEL 187SCROLL 187AUDIO 187VIZ 187MOTION 187HERO 187THEME 187AGENT-UI -->
+<!-- 187REPO 187CRAFT 187DEV 187VIBE 187LAUNCH 187FREE 187RESEARCH 187SEO 187REVENUE 187DOCS 187LEARN 187TEST 187ACCESS+ 187VERSION 187PUBLISH 187NATASHA 187CHAIN 187GSAP 187TYPE 187MODEL 187SCROLL 187AUDIO 187VIZ 187MOTION 187HERO 187THEME 187AGENT-UI -->
 # Changelog
 
 ## [Unreleased]
 
 ### Added
-- **Launch rebalance:** homepage suite-first thesis (not Access-only), equal **constellation** clusters, kinetic chip CTAs, compressed scroll; **`/skills`** full roster with primary nav “Skills” (Access+/++ demoted to More); skill count badge → roster.
+- **187DEV** first-class engineering / I.T. skill (`/187dev`) directed by **CHARLOTTE** (repositioned as Engineering · platform · application I.T.), with skillchains (feature slice, bugfix, IJWOOTB installer/platform, hardening) and CRAFT/REPO/TEST boundary docs.
+- **Launch rebalance:** homepage suite-first thesis (not Access-only), equal **constellation** clusters (Craft vs Engineering split), kinetic chip CTAs, compressed scroll; **`/skills`** full roster with primary nav “Skills” (Access+/++ demoted to More); skill count badge → roster.
 - **187DOCK** local operator shell at `/dock` — nav modules (IRC, Agents, Compile, Academy/Review/Personas placeholders, deep-links to Xavier/Brain/KNOT/Labs), context side rail, and fail-soft offline banner. Inter-agent Relay Channel (IRC) with multi-room chat over the extended local relay (`npm run dock:relay`): SSE stream, `POST /irc/message`, history under `~/.187web/irc/`, compile events mirrored to `#system`.
 - **187WEB Academy pilot** in Dock (`?module=academy`): `content/academy` catalog, agentic-web Foundations course (3 lessons + low-stakes quiz), shell maps for design/development/security/deployment/marketing; lesson/quiz outcomes emit IRC `#academy` (and `#failures` on quiz fail).
 - `/187gsap`'s Effect Registry rebuilt to cover all 207 catalogued patterns as real, distinct previews (up from a 26-technique collapse) — a data-driven engine system (30 parameterized preview engines + 43 direct reuses of already-built lab demos) instead of hand-authoring 207 components, with owner-skill tabs, search, and incremental pagination so only ~24 cards mount at a time.

@@ -1,17 +1,17 @@
 import type { AgentKit } from "./agent-kit";
 
 /**
- * CHARLOTTE — application orchestration (peer equity target).
- * Repo, craft, motion, vibe, launch, write, research, docs.
+ * CHARLOTTE — I.T. / Engineering department director (peer equity target).
+ * 187DEV + REPO/CRAFT/platform; motion + docs support build work.
  */
 export const charlotteKit: AgentKit = {
   slug: "charlotte",
   name: "CHARLOTTE",
   color: "#3b82f6",
-  tagline: "Application orchestration",
+  tagline: "Engineering · platform · application I.T.",
   overview:
-    "CHARLOTTE orchestrates application work: design systems, repo scaffolding, motion lab, launch planning, plain-language copy, and research-backed recycling. Security is handled by NATASHA and YELENA; she appeals to XAVIER for final production decisions — peer-depth kit equal to other crew agents.",
-  skills: ["repo", "craft", "gsap", "vibe", "launch", "write", "research", "docs"],
+    "CHARLOTTE directs the I.T. department: software engineering (187DEV), repo/platform work, design-system implementation (187CRAFT), and engineering skillchains. She builds systems; defers external security to NATASHA, pre-launch safety gates to YELENA, growth surfaces to KALI, and final ship to XAVIER — peer-depth kit equal to other crew agents.",
+  skills: ["dev", "repo", "craft", "gsap", "agent-ui", "docs", "write", "research", "vibe"],
   prompts: [
     {
       id: "thread-intent",
@@ -204,13 +204,61 @@ export const charlotteKit: AgentKit = {
   ],
   commands: [
     { id: "plan", name: "/187 charlotte plan", description: "Turn intent into a build plan with skill owners." },
+    { id: "dev", name: "/187dev", description: "Engineering operating skill — arch, impl, review, CI." },
     { id: "craft", name: "/187 charlotte craft", description: "Emit or refine a design-system token set." },
-    { id: "launch", name: "/187 charlotte launch", description: "Draft a launch checklist with gates." },
+    { id: "review", name: "/187 charlotte review", description: "Code review with blocker vs suggestion severity." },
     { id: "research", name: "/187 charlotte research", description: "Backfill source-backed research for a decision." },
     { id: "animate", name: "/187 charlotte animate", description: "Scope a GSAP timeline or scroll choreography." },
     { id: "motion-audit", name: "/187 charlotte motion-audit", description: "Audit animation performance and reduced-motion safety." },
   ],
   skillChains: [
+    {
+      id: "feature-vertical-slice",
+      name: "Feature Vertical Slice",
+      tagline: "Arch → craft → impl → review → gates",
+      description: "Ship one feature with 187DEV and CRAFT, then YELENA/ACCESS gates and publish.",
+      classMix: "dev/craft/access-plus/publish",
+      steps: [
+        { skillId: "dev", action: "Architecture and implementation plan" },
+        { skillId: "craft", action: "Design tokens and UI composition" },
+        { skillId: "dev", action: "Implement feature slice with validation commands" },
+        { skillId: "dev", action: "Code review blockers" },
+        { skillId: "access-plus", action: "A11y implementation check" },
+        { skillId: "publish", action: "Surface sync if public" },
+      ],
+      artifact: "PR with plan, review notes, green typecheck/lint/test",
+      artifactExample: "feat/* branch",
+    },
+    {
+      id: "bugfix-hotline",
+      name: "Bugfix Hotline",
+      tagline: "Repro → fix → regression note",
+      description: "Production or local bug path owned by 187DEV.",
+      classMix: "dev/docs",
+      steps: [
+        { skillId: "dev", action: "Reproduce and classify failure" },
+        { skillId: "dev", action: "Implement minimal fix" },
+        { skillId: "dev", action: "Add or note regression coverage" },
+        { skillId: "docs", action: "Document user-facing impact if needed" },
+      ],
+      artifact: "Fix commit + repro steps",
+      artifactExample: "fix/* commit",
+    },
+    {
+      id: "installer-platform",
+      name: "Installer / Platform (IJWOOTB)",
+      tagline: "REPO + DEV-CI → real doctor",
+      description: "Shared installer engine and truthful doctor — CHARLOTTE directs, REPO packages.",
+      classMix: "repo/dev/publish",
+      steps: [
+        { skillId: "repo", action: "Distribution layout and install packaging" },
+        { skillId: "dev", action: "CLI runtime, registry, doctor checks" },
+        { skillId: "dev", action: "Install UI / path truth on website" },
+        { skillId: "publish", action: "Docs and command surface sync" },
+      ],
+      artifact: "Versioned dist + doctor JSON + install golden path",
+      artifactExample: "fix/ijwootb-installer-brain",
+    },
     {
       id: "secure-landing-page",
       name: "Secure Landing Page",

@@ -1,6 +1,6 @@
 
 <!-- 187SKILLS first-class roster (release:validate) -->
-<!-- 187REPO 187CRAFT 187CREATE 187VIBE 187LAUNCH 187FREE 187RESEARCH 187SEO 187REVENUE 187DOCS 187LEARN 187TEST 187ACCESS+ 187VERSION 187PUBLISH 187NATASHA 187CHAIN 187GSAP 187TYPE 187MODEL 187SCROLL 187AUDIO 187VIZ 187MOTION 187HERO 187THEME 187AGENT-UI -->
+<!-- 187REPO 187CRAFT 187DEV 187CREATE 187VIBE 187LAUNCH 187FREE 187RESEARCH 187SEO 187REVENUE 187DOCS 187LEARN 187TEST 187ACCESS+ 187VERSION 187PUBLISH 187NATASHA 187CHAIN 187GSAP 187TYPE 187MODEL 187SCROLL 187AUDIO 187VIZ 187MOTION 187HERO 187THEME 187AGENT-UI -->
 # 187SKILLS Routing Guide
 
 This doc is the source of truth for how requests map to skills in the 187SKILLS suite.
@@ -44,8 +44,9 @@ A named skill or alias runs **solo + brief** by default. The ecosystem coordinat
 | Templates / scaffolds / toolkits | `187KIT` | `187CRAFT`, `187REPO` |
 | Standards / quality gates | `187STANDARD` | `187SCAN`, `187ACCESS+` |
 | Planning / sequencing / handoff | `187FLOW` | `187COMMAND`, `187LAUNCH`, `187PUBLISH` |
-| Repo generation / deploy / installer | `187REPO` | `187VERSION`, `187PUBLISH` |
-| Design / frontend / UI/UX | `187CRAFT` | `187VIBE`, `187ACCESS+`, `187INCLUDE+` |
+| Repo generation / deploy / installer | `187REPO` | `187VERSION`, `187PUBLISH`, `187DEV` |
+| Design / frontend / UI/UX | `187CRAFT` | `187DEV`, `187VIBE`, `187ACCESS+`, `187INCLUDE+` |
+| Software engineering / I.T. | `187DEV` | `187REPO`, `187CRAFT`, `187AGENT-UI`, `187NATASHA`, `187PUBLISH` |
 | Delight / onboarding / retention / community | `187VIBE` | `187CRAFT`, `187ACCESS+` |
 | Go-to-market / launch / outreach | `187LAUNCH` | `187SEO`, `187WRITE`, `187PUBLISH` |
 | Free / open-source / local-first stacks | `187FREE` | `187RESEARCH`, `187DOCS` |
@@ -78,6 +79,9 @@ Legacy aliases: `widow-weaver → thread`, `neuro-toxin → tune`, `swarm-mind �
 - Do not route research questions to `187VIBE`.
 - Do not route SEO strategy to `187LAUNCH`.
 - Do not route revenue architecture to `187LAUNCH`.
+- Do not route pure visual design to `187DEV` — use `187CRAFT`.
+- Do not route learning quizzes to `187DEV` — use `187TEST` (assessments). Engineering unit/e2e tests live under `187DEV`.
+- Do not route threat modeling to `187DEV` alone — use `187NATASHA` (DEV implements patches).
 - Do not publish any public page without `187ACCESS+` and `187INCLUDE+` review.
 - Do not make WCAG, ADA, revenue, health, legal, or SEO guarantees without evidence and human review.
 - Do not force every task through every module; default is **solo + brief**.

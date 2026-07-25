@@ -1,6 +1,6 @@
 
 <!-- 187SKILLS first-class roster (release:validate) -->
-<!-- 187REPO 187CRAFT 187CREATE 187VIBE 187LAUNCH 187FREE 187RESEARCH 187SEO 187REVENUE 187DOCS 187LEARN 187TEST 187ACCESS+ 187VERSION 187PUBLISH 187NATASHA 187CHAIN 187GSAP 187TYPE 187MODEL 187SCROLL 187AUDIO 187VIZ 187MOTION 187HERO 187THEME 187AGENT-UI -->
+<!-- 187REPO 187CRAFT 187DEV 187CREATE 187VIBE 187LAUNCH 187FREE 187RESEARCH 187SEO 187REVENUE 187DOCS 187LEARN 187TEST 187ACCESS+ 187VERSION 187PUBLISH 187NATASHA 187CHAIN 187GSAP 187TYPE 187MODEL 187SCROLL 187AUDIO 187VIZ 187MOTION 187HERO 187THEME 187AGENT-UI -->
 <!-- NATASHA v3: see docs/NATASHA-ARCHITECTURE.md and docs/migrations/CHARLOTTE-TO-NATASHA.md -->
 # Agent Guide — 187webdesign / 187WEB
 
@@ -199,6 +199,8 @@ Golden path for operators: open `/xavier` → call council → spawn brood clone
 - `/dock` serves **187DOCK** — local operator shell (IRC Inter-agent Relay Channel, agents, compile stream, Academy pilot). Golden path: `npm run dock:relay` then open `/dock`. Docs: `docs/187DOCK.md`.
 - `/187ai-eye` serves **187aiEYE** — compact Local Brain command UI (multi-agent rail + module toggles); prefer `/dock` for full operator modules.
 - `/xavier` serves **XAVIER** — final ship + council/brood/audit multi-agent control plane.
+- `/charlotte` serves **CHARLOTTE** — I.T. / Engineering department director (187DEV + REPO/CRAFT).
+- `/187dev` is the first-class software engineering skill (architecture, review, CI, resilience).
 - `/knotstore` is the Vault-style KNOTstore preview page.
 - `lib/knotstore/` is the pluggable agentic data layer (SQLite, KNOT point, hybrid backends).
 - `/187free`, `/187research`, `/187seo`, `/187revenue`, `/187docs`, `/187learn`, `/187test`, `/187access`, `/187version`, `/187publish` are skill showcase pages.

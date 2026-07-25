@@ -18,11 +18,22 @@ export const CONSTELLATION_CLUSTERS: ConstellationCluster[] = [
     id: "craft",
     title: "Craft",
     outcome: "UI systems, themes, vibe — award-caliber surfaces.",
-    accent: "#39FF14",
+    accent: "#0d9488",
     chips: [
-      { href: "/187craft", label: "craft" },
+      { href: "/187craft", label: "craft", color: "#0d9488" },
       { href: "/187theme", label: "theme", color: "#a78bfa" },
       { href: "/187vibe", label: "vibe", color: "#f472b6" },
+    ],
+  },
+  {
+    id: "engineering",
+    title: "Engineering",
+    outcome: "I.T. department — 187DEV, repo, code review, CI.",
+    accent: "#38bdf8",
+    chips: [
+      { href: "/187dev", label: "dev", color: "#38bdf8" },
+      { href: "/charlotte", label: "charlotte", color: "#3b82f6" },
+      { href: "/187repo", label: "repo", color: "#94a3b8" },
     ],
   },
   {
@@ -73,33 +84,22 @@ export const CONSTELLATION_CLUSTERS: ConstellationCluster[] = [
   {
     id: "trust",
     title: "Trust",
-    outcome: "NATASHA, chain assurance, test, scan.",
+    outcome: "NATASHA, chain assurance, YELENA gates.",
     accent: "#f43f5e",
     chips: [
       { href: "/187natasha", label: "natasha", color: "#f43f5e" },
+      { href: "/yelena", label: "yelena", color: "#facc15" },
       { href: "/187chain", label: "chain", color: "#fb7185" },
-      { href: "/187test", label: "test", color: "#ef4444" },
-    ],
-  },
-  {
-    id: "lab",
-    title: "Lab",
-    outcome: "Research, free stacks, learn, agent UI.",
-    accent: "#3b82f6",
-    chips: [
-      { href: "/187research", label: "research", color: "#3b82f6" },
-      { href: "/187agent-ui", label: "agent-ui", color: "#60a5fa" },
-      { href: "/187free", label: "free", color: "#38bdf8" },
     ],
   },
   {
     id: "ops",
     title: "Ops",
-    outcome: "Local dock, brain, Xavier, KNOTstore.",
+    outcome: "Dock, brain, Xavier, agent UI cockpits.",
     accent: "#39FF14",
     chips: [
       { href: "/dock", label: "dock", color: "#39FF14" },
-      { href: "/brain", label: "brain", color: "#86efac" },
+      { href: "/187agent-ui", label: "agent-ui", color: "#60a5fa" },
       { href: "/xavier", label: "xavier", color: "#a855f7" },
     ],
   },
