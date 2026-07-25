@@ -188,11 +188,11 @@ Operator explainer: `/brain` — local skills, NATASHA modules, Obsidian vault, 
 | **NATASHA** | **Ecosystem** — multi-agent stack personification + external security | Peer depth with CHARLOTTE; **self-balances** kit |
 | **KALI** | **House cleaner** (with YELENA) — growth-surface / internal marketing hygiene (campaigns, SEO/revenue, free-stack, clean handoffs to CHARLOTTE); scoped, not full product face | Peer; **self-balances** |
 | **YELENA** | **House cleaner** (with KALI) — pre-launch internal safety/quality (CI, deps, IAM, Access+/Include+ dual gates); scoped internal systems | Peer; **self-balances** |
-| **XAVIER** | Final ship, council, assignment, **brood watch** (always oversees KALI+YELENA hygiene) | ~2× peer; steps in on drift |
+| **XAVIER** | Oversees **all operations** via **small low-token single-purpose brood monitors**; final ship, council, assignment | ~2× peer; steps in on warn/block |
 
 - Peers keep their **own** ability balance (skills/prompts/tasks/chains). They do not steal each other’s department identity.
-- **KALI + YELENA** together clean **internal systems** only in some ecosystem areas — not main character (CHARLOTTE) and not full ecosystem operator (NATASHA). Department grid order stays Charlotte → Natasha → Kali → Yelena → Xavier (house-clean pair sits mid-grid).
-- **XAVIER brood** watches for attention or ability **drift** and **always oversees** KALI+YELENA internal hygiene work; he can reassign lead, form team-ups, spawn temporary mutants, or force rebalance. Runtime dispatch of real subagents is not fully wired yet — UI is the control-plane contract.
+- **KALI + YELENA** together clean **internal systems** only in some ecosystem areas — not main character (CHARLOTTE) and not full ecosystem operator (NATASHA). Department grid: Charlotte → Natasha → Kali → Yelena → Xavier.
+- **XAVIER brood** = ops-wide monitoring mesh: tiny **single-job** clones (equity watch, house-clean scope, gate pulse, ship blockers) with **low token bandwidth** — not multi-role generalists. Cap default **5** (`BROOD_CONCURRENCY_CAP` + `BROOD_DESIGN` in `xavier-audit.ts`). On warn/block he reassigns, team-ups, mutates, or kills. Runtime dispatch not fully wired — UI is the control-plane contract.
 
 ### Implementation
 
