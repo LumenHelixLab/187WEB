@@ -33,7 +33,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:ui": "vitest --ui",
-    "reserved-names:check": "node scripts/check-reserved-names.mjs"
+    "reserved-names:check": "node scripts/check-reserved-names.mjs",
+    "dock:relay": "node scripts/dock-relay.mjs"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

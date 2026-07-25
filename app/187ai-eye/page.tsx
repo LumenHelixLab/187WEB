@@ -7,7 +7,7 @@ import { ManifestPromptSchema } from "@/lib/187ai-eye/types";
 export const metadata: Metadata = {
   title: "187aiEYE — 187WEB Local Brain Command",
   description:
-    "Standalone 187WEB command surface for multi-agent orchestration and the full 187SKILLS suite of hyper-skilled manifest sub-agents.",
+    "Standalone 187WEB command surface for multi-agent orchestration and the full 187SKILLS suite of hyper-skilled manifest sub-agents. Prefer /dock for the full local operator shell (IRC + modules).",
 };
 
 function loadManifestIndex() {
