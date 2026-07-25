@@ -199,7 +199,7 @@ Golden path for operators: open `/xavier` → call council → spawn brood clone
 - `/dock` serves **187DOCK** — local operator shell (IRC Inter-agent Relay Channel, agents, compile stream, Academy pilot). Golden path: `npm run dock:relay` then open `/dock`. Docs: `docs/187DOCK.md`.
 - `/187ai-eye` serves **187aiEYE** — compact Local Brain command UI (multi-agent rail + module toggles); prefer `/dock` for full operator modules.
 - `/xavier` serves **XAVIER** — final ship + council/brood/audit multi-agent control plane.
-- `/charlotte` serves **CHARLOTTE** — I.T. / Engineering department director (187DEV + REPO/CRAFT).
+- `/charlotte` serves **CHARLOTTE** — default **project manager** + I.T. / Engineering director (187DEV + REPO/CRAFT). XAVIER may reassign lead, team-up peers, or spawn mutants/brood.
 - `/187dev` is the first-class software engineering skill (architecture, review, CI, resilience).
 - `/knotstore` is the Vault-style KNOTstore preview page.
 - `lib/knotstore/` is the pluggable agentic data layer (SQLite, KNOT point, hybrid backends).
