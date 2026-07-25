@@ -203,6 +203,13 @@ Operator explainer: `/brain` — local skills, NATASHA modules, Obsidian vault, 
 
 Golden path: open `/charlotte` (main character / PM) or `/natasha` (ecosystem) for crew identity; open `/xavier` → council → brood → export audit MD when assignment or drift intervention is needed.
 
+### Sibling OS (HELIXos) — no hard dependency
+
+- **HELIXos** is a sibling multi-agent OS substrate ([LumenHelixLab/HELIXos](https://github.com/LumenHelixLab/HELIXos)). Only its Gate 2 Wasm execution boundary is fully implemented today.
+- **187WEB does not require HELIXos to install or run.** Optional future packs may bridge execution/audit; default profile stays Node suite + Dock.
+- Shared **transport-agnostic event envelope:** `lib/agentic/event-envelope.ts` (Dock IRC + future Helix bus + brood monitor reports).
+- ADRs: `docs/decisions/ADR-003-HELIXos-BOUNDARY.md`, `docs/decisions/ADR-004-AGENT-CAST-NAMESPACE.md`.
+
 ## Current state
 
 - `/` serves the dark 187WEB showcase (compressed suite hero + equal constellation + skills preview).

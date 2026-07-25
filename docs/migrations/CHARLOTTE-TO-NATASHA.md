@@ -18,6 +18,17 @@
 
 **Charlotte** as a *separate technology* name is reserved. Do not use Charlotte for new 187WEB operator, crawler, or module branding.
 
+### Product cast (2026-07+ — does not reverse this migration)
+
+| Name | Namespace | Meaning |
+|------|-----------|---------|
+| **Agent CHARLOTTE** | Product cast (AgentKit) | Main character, default PM + I.T. director — see `lib/agents/charlotte-kit.ts` |
+| **Agent NATASHA** | Product cast (AgentKit) | Ecosystem personification + external security |
+| **NATASHA modules** | Operator stack | THREAD · COMPRESS · TENSION · SPARK · CORD · SCOUT · LAB · FUSE |
+| **Charlotte (reserved tech)** | Migration ADR-001 | Still forbidden for new operator/crawler product brands |
+
+See `docs/decisions/ADR-004-AGENT-CAST-NAMESPACE.md` and `docs/decisions/ADR-003-HELIXos-BOUNDARY.md` (sibling OS, not a dependency).
+
 ---
 
 ## Historical map

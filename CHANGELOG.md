@@ -6,6 +6,7 @@
 ## [Unreleased]
 
 ### Added
+- **Ecosystem boundary ADRs:** HELIXos sibling (no hard dep, optional Gate 2 later) + agent cast vs operator-module namespace; transport-agnostic `lib/agentic/event-envelope.ts` for Dock IRC / brood monitors / future Helix bus.
 - **187DEV** first-class engineering / I.T. skill (`/187dev`) directed by **CHARLOTTE** (main character: project manager + I.T. director), with skillchains (feature slice, bugfix, IJWOOTB installer/platform, hardening) and CRAFT/REPO/TEST boundary docs.
 - **Agent narrative:** CHARLOTTE = main character / PM / I.T.; **NATASHA** = ecosystem operator + security (peer equity, self-balance); **KALI+YELENA** = scoped internal house cleaners; **XAVIER** oversees **all ops** with small **low-token single-purpose brood monitors** (not fat clones) and can reassign, team-up, or spawn mutants on warn/block.
 - **Launch rebalance:** homepage suite-first thesis (not Access-only), equal **constellation** clusters (Craft vs Engineering split), kinetic chip CTAs, compressed scroll; **`/skills`** full roster with primary nav “Skills” (Access+/++ demoted to More); skill count badge → roster.
