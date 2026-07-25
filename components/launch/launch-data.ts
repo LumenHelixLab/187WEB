@@ -61,11 +61,12 @@ export const charlotteModules: NatashaModule[] = [
   },
 ];
 
+/** Suite-wide homepage stats (not access-only). */
 export const quickStats = [
-  { label: "Premier access systems", value: "2" },
-  { label: "Unified sweep", value: "/187++" },
-  { label: "First-class skills", value: "27+" },
+  { label: "Public skills", value: "36" },
   { label: "Command grammar", value: "/187" },
+  { label: "Agent personas", value: "5" },
+  { label: "Motion registry", value: "207" },
 ];
 
 export const installSnippets = {

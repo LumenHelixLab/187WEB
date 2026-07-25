@@ -189,7 +189,8 @@ Golden path for operators: open `/xavier` → call council → spawn brood clone
 
 ## Current state
 
-- `/` serves the dark 187WEB showcase.
+- `/` serves the dark 187WEB showcase (compressed suite hero + equal constellation + skills preview).
+- `/skills` is the full equal-weight skill roster (primary nav “Skills”).
 - `/187` is the full 187SKILLS system overview and interactive /187 command surface (includes `CommandPalette` and `CommandReference` components).
 - `/187kit` is the templates + scaffolds hub.
 - `/187demo` is the demo abilities index.

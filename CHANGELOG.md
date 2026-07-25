@@ -6,6 +6,7 @@
 ## [Unreleased]
 
 ### Added
+- **Launch rebalance:** homepage suite-first thesis (not Access-only), equal **constellation** clusters, kinetic chip CTAs, compressed scroll; **`/skills`** full roster with primary nav “Skills” (Access+/++ demoted to More); skill count badge → roster.
 - **187DOCK** local operator shell at `/dock` — nav modules (IRC, Agents, Compile, Academy/Review/Personas placeholders, deep-links to Xavier/Brain/KNOT/Labs), context side rail, and fail-soft offline banner. Inter-agent Relay Channel (IRC) with multi-room chat over the extended local relay (`npm run dock:relay`): SSE stream, `POST /irc/message`, history under `~/.187web/irc/`, compile events mirrored to `#system`.
 - **187WEB Academy pilot** in Dock (`?module=academy`): `content/academy` catalog, agentic-web Foundations course (3 lessons + low-stakes quiz), shell maps for design/development/security/deployment/marketing; lesson/quiz outcomes emit IRC `#academy` (and `#failures` on quiz fail).
 - `/187gsap`'s Effect Registry rebuilt to cover all 207 catalogued patterns as real, distinct previews (up from a 26-technique collapse) — a data-driven engine system (30 parameterized preview engines + 43 direct reuses of already-built lab demos) instead of hand-authoring 207 components, with owner-skill tabs, search, and incremental pagination so only ~24 cards mount at a time.
