@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import type { DomainPack, AcademyRunEvent } from "@/lib/academy/types";
 import { DOCK_NAV, type DockModuleId } from "@/lib/dock/types";
 import { useDockRelay } from "@/lib/dock/useDockRelay";
@@ -16,24 +16,35 @@ import { PlaceholderModule } from "./PlaceholderModule";
 type DockShellProps = {
   manifestIndex: ManifestPrompt[];
   initialRelay?: string;
-  initialModule?: DockModuleId;
   academyPacks?: DomainPack[];
 };
 
-function isModuleId(v: string | undefined): v is DockModuleId {
+function isModuleId(v: string | null | undefined): v is DockModuleId {
   return Boolean(v && DOCK_NAV.some((n) => n.id === v));
+}
+
+function moduleFromLocation(): DockModuleId {
+  if (typeof window === "undefined") return "irc";
+  try {
+    const q = new URLSearchParams(window.location.search).get("module");
+    return isModuleId(q) ? q : "irc";
+  } catch {
+    return "irc";
+  }
 }
 
 export function DockShell({
   manifestIndex,
   initialRelay,
-  initialModule,
   academyPacks = [],
 }: DockShellProps) {
   const { connected, relayBase, compile, lines, sendIrc } = useDockRelay(initialRelay);
-  const [module, setModule] = useState<DockModuleId>(
-    isModuleId(initialModule) ? initialModule : "irc",
-  );
+  const [module, setModule] = useState<DockModuleId>("irc");
+
+  // Client-only: honor ?module= without making the route dynamic (static export / Pages).
+  useEffect(() => {
+    setModule(moduleFromLocation());
+  }, []);
 
   const moduleMeta = useMemo(
     () => DOCK_NAV.find((n) => n.id === module) ?? DOCK_NAV[0],

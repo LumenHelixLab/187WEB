@@ -88,6 +88,7 @@ npm run dev
 | Standards-first launch gate | Run /187 seo, /187 access-plus, /187 include, /187 revenue, /187 launch, and /187 publish before going live. Or run `/187++` for the combined access + inclusion sweep. |
 | Research-grade labs | Ship reproducible experiments, dataset cards, API contracts, benchmarks, and Research Release Packets via /187 research, /187 labs, /187 data, and /187 crate. |
 | KNOTstore memory layer | Pluggable agentic memory with SQLite, KNOT-point, and hybrid backends, plus a Vault-style preview at /knotstore. |
+| 187DOCK local operator | Local web shell at `/dock` with Inter-agent Relay Channel (IRC), agent rail, compile stream, and Academy pilot. Run `npm run dock:relay` then open `/dock`. |
 
 ## First-class skills
 
