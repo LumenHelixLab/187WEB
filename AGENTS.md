@@ -217,7 +217,7 @@ Golden path: open `/charlotte` (main character / PM) or `/natasha` (ecosystem) f
 - `/charlotte` serves **CHARLOTTE** — **main character**, default project manager + I.T. director (187DEV). Self-balances peer equity with NATASHA.
 - `/natasha` serves **NATASHA** — **ecosystem** operator (multi-agent stack) + external security. Peer equity; self-balances.
 - `/187dev` is the first-class software engineering skill (architecture, review, CI, resilience).
-- `/xavier` serves **XAVIER** — final ship, council, brood **drift watch**, assignment / team-up / mutants.
+- `/xavier` serves **XAVIER** — ops-wide oversight via low-token single-purpose brood monitors, final ship, council, assignment / team-up / mutants.
 
 - `/knotstore` is the Vault-style KNOTstore preview page.
 - `lib/knotstore/` is the pluggable agentic data layer (SQLite, KNOT point, hybrid backends).

@@ -95,12 +95,12 @@ export function XavierBrood({
             Xavier Brood
           </p>
           <h2 className="mt-4 text-[clamp(2rem,1.2rem+3vw,3.5rem)] font-bold tracking-tight text-white">
-            Subagent lifecycle
+            Low-token brood monitors
           </h2>
           <p className="mt-4 text-white/60">
-            Spawn scoped clones of any agent, pause or resume them, and kill the entire brood if needed.
-            Default concurrency cap: {BROOD_CONCURRENCY_CAP} active clones. Runtime dispatch wires up later;
-            this surface is the control-plane UI.
+            XAVIER oversees <strong className="text-white/80">all operations</strong> with small, single-purpose,
+            low-bandwidth brood clones — one job each, not fat generalists. Cap: {BROOD_CONCURRENCY_CAP} active.
+            Pause, resume, or kill-all as needed. Runtime dispatch wires later; this is the control-plane UI.
           </p>
         </Reveal>
 

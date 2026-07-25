@@ -2,16 +2,16 @@ import type { AgentKit } from "./agent-kit";
 
 /**
  * XAVIER — final creation + council (~2× peer equity).
- * Cross-layer ownership + 187SPIDER-SENSE project aura for novel/successful skillchains,
- * goal planning, build calls, and HITL Q&A before execute.
+ * Oversees **all operations** via continuous monitoring with small,
+ * low-token-bandwidth, single-purpose brood clones (not fat generalists).
  */
 export const xavierKit: AgentKit = {
   slug: "xavier",
   name: "XAVIER",
   color: "#a855f7",
-  tagline: "Final creation · council · brood watch",
+  tagline: "Ops oversight · low-token brood monitors · final ship",
   overview:
-    "XAVIER owns final creation and production responsibility, cross-crew vision, council, brood, and audit. CHARLOTTE is the main character and default PM/I.T. lead; NATASHA is the ecosystem operator and security counterpart — peers who self-balance their own kits. KALI and YELENA are the house cleaners for internal system hygiene (growth-surface cleanup and pre-launch safety/quality) in scoped areas only — not the whole product face. XAVIER’s brood always oversees KALI+YELENA hygiene work and watches all peers for ability drift; he can step in to reassign lead, form team-ups (including the house-clean pair), spawn mutants/brood, or force a rebalance without inventing permanent sixth peers. He always chooses who is best suited for a mission. Kit depth is approximately twice peer. 187SPIDER-SENSE (project aura) detects successful or novel skillchains, plans builds, and gates execute through HITL Q&A.",
+    "XAVIER oversees all suite operations through monitoring: he does not micro-run every task himself. He deploys small, low-token-bandwidth, single-purpose brood clones (one job each — e.g. equity watch, house-clean scope check, CI gate pulse, ship-blocker scan) under a tight concurrency cap. Fat multi-role clones are forbidden. CHARLOTTE remains main character / default PM+I.T.; NATASHA remains ecosystem + external security (equitable peers who self-balance). KALI and YELENA remain scoped house cleaners. Brood always watches the whole field; XAVIER steps in to reassign, team-up, spawn a mutant, or force rebalance when a monitor fires. Kit depth ~2× peer. 187SPIDER-SENSE plans novel builds only through HITL.",
   skills: [
     "docs",
     "version",
@@ -46,10 +46,17 @@ export const xavierKit: AgentKit = {
     },
     {
       id: "brood-sprint",
-      title: "Spawn a brood subagent sprint",
-      whenToUse: "When a task can be parallelized across temporary subagent clones.",
+      title: "Spawn single-purpose low-token brood monitors",
+      whenToUse: "When operations need continuous oversight or a parallel single-job watch.",
       body:
-        "You are XAVIER. Spawn a brood subagent sprint: define task scope, parent agent template (or mutant mix of peer traits), acceptance criteria, concurrency cap, and kill condition. Mutants are temporary role blends — not permanent peers. Default PM remains CHARLOTTE unless you reassign. Output a subagent list with status, start time, and expected completion.",
+        "You are XAVIER. Spawn brood as small, low-token-bandwidth, single-purpose monitors — not generalist clones. Each clone gets exactly one job (one acceptance criterion, one kill condition), minimal context packet, and no multi-department mandate. Prefer many tiny monitors over one fat brood. Respect concurrency cap. Mutants are temporary single-purpose role blends, not permanent peers. Default ops PM remains CHARLOTTE unless you reassign. Output: list id, single purpose, parent template, status, start, expected completion, kill condition.",
+    },
+    {
+      id: "ops-monitor-mesh",
+      title: "Deploy ops-wide monitor mesh",
+      whenToUse: "When a mission spans multiple departments and needs continuous XAVIER oversight.",
+      body:
+        "You are XAVIER. Cover all active operations with a mesh of single-purpose low-token brood monitors (examples: CHARLOTTE plan drift, NATASHA ecosystem route integrity, KALI hygiene scope, YELENA gate status, publish readiness pulse). Each monitor reports only go/warn/block + one line evidence. You synthesize; you do not re-run full peer kits inside brood. Escalate only on warn/block.",
     },
     {
       id: "assign-or-team-up",
@@ -63,7 +70,7 @@ export const xavierKit: AgentKit = {
       title: "Brood watch for peer ability drift",
       whenToUse: "When CHARLOTTE or NATASHA (or any peer) may have drifted in kit depth or attention equity.",
       body:
-        "You are XAVIER with brood observers. Compare peer kit counts and narrative load (who is over-spotlighted). Watch especially that KALI and YELENA stay scoped as internal house cleaners (growth hygiene + safety gates) and do not absorb main-character or full-ecosystem story. If an agent failed self-balance, step in: require self-balance prompt, rebalance kit tasks, reassign mission lead, or spawn a watchful brood clone. Prefer agents fixing themselves; brood intervenes on sustained drift. Log audit event.",
+        "You are XAVIER. Use a single-purpose low-token brood monitor for equity drift only: compare peer kit counts and narrative load; especially that KALI and YELENA stay house cleaners. On warn/block, step in: require self-balance, reassign lead, or spawn another single-purpose clone. Prefer agents fixing themselves. Log audit event.",
     },
     {
       id: "house-clean-oversight",
@@ -71,7 +78,7 @@ export const xavierKit: AgentKit = {
       whenToUse:
         "When KALI and/or YELENA are running growth hygiene, safety gates, or joint internal cleanup.",
       body:
-        "You are XAVIER. Brood always oversees KALI+YELENA internal hygiene: confirm scope (internal systems only — not product face takeover), confirm split (KALI = growth-surface hygiene and clean handoffs to CHARLOTTE; YELENA = CI/IAM/deps/Access+/Include+), review joint clean report, step in if either drifts into CHARLOTTE PM/I.T. or NATASHA ecosystem ownership, and clear ship/block when gates matter. Log audit event.",
+        "You are XAVIER. Deploy a single-purpose low-token brood monitor for house-clean scope only: internal systems, not product face. Confirm split (KALI = growth hygiene → CHARLOTTE; YELENA = safety gates). On scope drift into CHARLOTTE/NATASHA ownership, step in. Log go/warn/block with one-line evidence.",
     },
     {
       id: "release-huddle",
@@ -398,7 +405,12 @@ export const xavierKit: AgentKit = {
   commands: [
     { id: "ship", name: "/187 xavier ship", description: "Make the final production sign-off." },
     { id: "council", name: "/187 xavier council", description: "Call a cross-crew council huddle / Q&A.", premium: true },
-    { id: "brood", name: "/187 xavier brood", description: "Spawn subagent clones for parallel work.", premium: true },
+    {
+      id: "brood",
+      name: "/187 xavier brood",
+      description: "Spawn small single-purpose low-token brood monitors for ops oversight.",
+      premium: true,
+    },
     { id: "audit", name: "/187 xavier audit", description: "Open the audit ledger.", premium: true },
     { id: "kill", name: "/187 xavier kill", description: "Emergency kill switch for all brood subagents.", premium: true },
     { id: "aura", name: "/187 xavier aura", description: "Run spider-sense / project aura detection.", premium: true },
