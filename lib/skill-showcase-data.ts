@@ -826,9 +826,7 @@ export const skillShowcases: SkillShowcaseData[] = [
       "captions",
       "focus order",
       "ARIA",
-      "ADHD UX",
       "neurodivergent",
-      "cognitive load",
       "sensory safe",
     ],
     useCases: [
