@@ -49,7 +49,12 @@ export function IrcModule({ lines, connected, onSend }: IrcModuleProps) {
       setDraft("");
       inputRef.current?.focus();
     } else {
-      setSendError(connected ? "Send failed." : "Relay offline — start npm run dock:relay");
+      setDraft("");
+      setSendError(
+        connected
+          ? "Send failed — queued for retry."
+          : "Relay offline — queued; syncs when the relay returns.",
+      );
     }
   };
 
@@ -143,7 +148,7 @@ export function IrcModule({ lines, connected, onSend }: IrcModuleProps) {
                 type="text"
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
-                placeholder={connected ? `Message ${channel}…` : "Relay offline — messages will fail"}
+                placeholder={connected ? `Message ${channel}…` : "Relay offline — message will queue + sync"}
                 disabled={sending}
                 autoComplete="off"
                 className="min-w-0 flex-1 rounded border border-[#4a4a4a] bg-[#1a1a1a] px-3 py-2 font-mono text-xs text-white placeholder:text-[#4a4a4a] focus:border-[#39ff14] focus:outline-none"

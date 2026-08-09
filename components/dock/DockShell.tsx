@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import type { DomainPack, AcademyRunEvent } from "@/lib/academy/types";
 import { DOCK_NAV, type DockModuleId } from "@/lib/dock/types";
 import { useDockRelay } from "@/lib/dock/useDockRelay";
+import { registerDockServiceWorker } from "@/lib/pwa/register-sw";
 import type { ManifestPrompt } from "@/lib/187ai-eye/types";
 import { AcademyModule } from "./AcademyModule";
 import { AgentsModule } from "./AgentsModule";
@@ -38,12 +39,17 @@ export function DockShell({
   initialRelay,
   academyPacks = [],
 }: DockShellProps) {
-  const { connected, relayBase, compile, lines, sendIrc } = useDockRelay(initialRelay);
+  const { connected, relayBase, compile, lines, queuedCount, sendIrc } = useDockRelay(initialRelay);
   const [module, setModule] = useState<DockModuleId>("irc");
 
   // Client-only: honor ?module= without making the route dynamic (static export / Pages).
   useEffect(() => {
     setModule(moduleFromLocation());
+  }, []);
+
+  // Offline shell (Idea 1): precache the dock so it boots with zero network.
+  useEffect(() => {
+    registerDockServiceWorker();
   }, []);
 
   const moduleMeta = useMemo(
@@ -82,14 +88,22 @@ export function DockShell({
 
   return (
     <div className="flex min-h-screen flex-col bg-[#080808] text-[#cccccc]">
-      <DockChrome connected={connected} relayUrl={relayBase} moduleLabel={moduleMeta.label} />
+      <DockChrome
+        connected={connected}
+        relayUrl={relayBase}
+        moduleLabel={moduleMeta.label}
+        queuedCount={queuedCount}
+      />
 
       {!connected && (
         <div className="border-b border-[#4a4a4a] bg-[#1a1a1a] px-4 py-3">
           <p className="font-mono text-xs text-white">
             Relay offline —{" "}
             <code className="rounded bg-[#2a2a2a] px-1.5 py-0.5 text-[#39ff14]">npm run dock:relay</code>{" "}
-            then refresh. Catalog modules still work; IRC is local-live only.
+            then refresh. Catalog modules still work
+            {queuedCount > 0
+              ? `; ${queuedCount} message${queuedCount === 1 ? "" : "s"} queued to sync on reconnect.`
+              : "; IRC sends queue locally and sync on reconnect."}
           </p>
         </div>
       )}

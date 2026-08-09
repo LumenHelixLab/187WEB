@@ -8,7 +8,8 @@ import { ManifestPromptSchema } from "@/lib/187ai-eye/types";
 export const metadata: Metadata = {
   title: "187DOCK — Local Operator Shell",
   description:
-    "Local web operator dock for 187WEB: Inter-agent Relay Channel (IRC), agents, compile stream, Academy, and HITL review.",
+    "Local web operator dock for 187WEB: Inter-agent Relay Channel (IRC), agents, compile stream, Academy, and HITL review. Installable PWA; works online and offline.",
+  manifest: "/dock/manifest.webmanifest",
 };
 
 /** Static export / GitHub Pages — module query is applied client-side. */

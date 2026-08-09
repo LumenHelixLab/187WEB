@@ -50,6 +50,18 @@ State: `~/.187web/last-compile.json`, `~/.187web/irc/history.json`.
 - Shell domains: design, development, security, deployment, marketing (map only)
 - Completing a lesson/quiz posts IRC lines to `#academy` (failures also to `#failures`)
 
+## Offline PWA shell (Idea 1)
+
+The dock is an installable Progressive Web App — "mission control that never dies":
+
+- **Manifest:** `app/dock/manifest.ts` (scoped to `/dock`, badge icon, standalone display).
+- **Service worker:** `public/dock-sw.js` precaches the dock shell, `187ai-eye/manifest-index.json`, and brand icons into a versioned cache. Navigations are network-first with the cached shell as offline fallback; relay/API traffic is never intercepted.
+- **Registration:** `lib/pwa/register-sw.ts` (relative URL so the GitHub Pages basePath works). Escape hatch: visit `/dock?nosw=1` once to unregister + clear caches; `/dock?sw=1` re-enables.
+- **Link badge:** `DockChrome` shows **live** (relay SSE connected) · **local** (browser online, cached shell, relay down) · **offline** (no network — reads from cache, sends queue).
+- **Outbox:** failed IRC sends (relay down, non-OK response, or browser offline) queue in `localStorage` (`lib/dock/offline-outbox.ts`, cap 200) and flush FIFO when the SSE reconnects or the browser fires `online`. The chrome shows an `N queued` chip while entries wait.
+
+Golden offline path: open `/dock` once while online (installs the SW), then kill the network — the shell still boots, catalog modules work, and anything you "send" lands in the outbox and syncs on reconnect.
+
 ## Out of scope (later phases)
 
 KNOT ledger, persona forge, Xavier embed, vault browser, domain depth — see plan / CHANGELOG Unreleased.
