@@ -10,8 +10,21 @@
  * the flag by visiting with `?sw=1`.
  */
 
-const SW_URL = "dock-sw.js";
 const DISABLE_KEY = "dock.sw.disabled";
+
+/**
+ * Resolve the SW URL against the parent of the current page path. The static
+ * export uses `trailingSlash: true` (page = `/187WEB/dock/`) while the served
+ * app is at `/dock` — in both cases `../dock-sw.js` lands on the site root,
+ * which is where `public/dock-sw.js` is emitted.
+ */
+function resolveSwUrl(file: string): string {
+  try {
+    return new URL(`../${file}`, window.location.href).pathname;
+  } catch {
+    return `/${file}`;
+  }
+}
 
 function shouldSkip(): boolean {
   try {
@@ -40,7 +53,7 @@ async function clearAll(): Promise<void> {
   }
 }
 
-export function registerDockServiceWorker(swUrl: string = SW_URL): void {
+export function registerDockServiceWorker(swFile: string = "dock-sw.js"): void {
   if (typeof window === "undefined" || !("serviceWorker" in navigator)) return;
 
   if (shouldSkip()) {
@@ -50,7 +63,7 @@ export function registerDockServiceWorker(swUrl: string = SW_URL): void {
 
   const onLoad = () => {
     navigator.serviceWorker
-      .register(swUrl)
+      .register(resolveSwUrl(swFile))
       .catch(() => {
         /* offline support is progressive — never break the page over it */
       });

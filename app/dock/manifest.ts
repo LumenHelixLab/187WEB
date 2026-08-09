@@ -19,15 +19,9 @@ export default function DockManifest(): MetadataRoute.Manifest {
     icons: [
       {
         src: "/images/187web_badge_icon.png",
-        sizes: "any",
+        sizes: "930x885",
         type: "image/png",
         purpose: "any",
-      },
-      {
-        src: "/images/187web_badge_icon.png",
-        sizes: "any",
-        type: "image/png",
-        purpose: "maskable",
       },
     ],
   };
