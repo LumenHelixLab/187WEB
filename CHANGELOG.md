@@ -6,6 +6,7 @@
 ## [Unreleased]
 
 ### Added
+- **187DOCK PWA (local web UI, online + offline):** `/dock` is now an installable offline operator shell — `app/dock/manifest.ts` (scoped manifest), `public/dock-sw.js` service worker (versioned precache of the dock shell + manifest index + icons; network-first navigations with cached-shell fallback; relay traffic never intercepted), and `lib/pwa/register-sw.ts` (basePath-aware, `?nosw=1` escape hatch). Offline outbox (`lib/dock/offline-outbox.ts`, localStorage, cap 200) queues failed IRC sends and flushes FIFO on SSE reconnect / browser `online`; `DockChrome` shows a live · local · offline badge with an `N queued` chip.
 - **Ecosystem boundary ADRs:** HELIXos sibling (no hard dep, optional Gate 2 later) + agent cast vs operator-module namespace; transport-agnostic `lib/agentic/event-envelope.ts` for Dock IRC / brood monitors / future Helix bus.
 - **187DEV** first-class engineering / I.T. skill (`/187dev`) directed by **CHARLOTTE** (main character: project manager + I.T. director), with skillchains (feature slice, bugfix, IJWOOTB installer/platform, hardening) and CRAFT/REPO/TEST boundary docs.
 - **Agent narrative:** CHARLOTTE = main character / PM / I.T.; **NATASHA** = ecosystem operator + security (peer equity, self-balance); **KALI+YELENA** = scoped internal house cleaners; **XAVIER** oversees **all ops** with small **low-token single-purpose brood monitors** (not fat clones) and can reassign, team-up, or spawn mutants on warn/block.
